@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { AlertCircle, CheckCircle2, CircleHelp, Clipboard, Globe, Loader2, Plus, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { AnimatedCircularProgressBar } from "@/components/magicui/animated-circular-progress-bar";
 import { NoteContactCTA } from "@/components/note-contact-cta";
 import { assessDkim, checkEmailDns, lookupDns, normalizeDomain, normalizeSelector, type EmailCheck } from "@/lib/email-dns.mjs";
 
@@ -48,12 +49,14 @@ export function BusinessEmailChecker() {
   const [error, setError] = useState("");
   const [dkimError, setDkimError] = useState("");
   const [copyStatus, setCopyStatus] = useState("");
+  const [completed, setCompleted] = useState(0);
   const request = useRef<AbortController | null>(null);
   const resultHeading = useRef<HTMLHeadingElement>(null);
   const selectorField = useRef<HTMLInputElement>(null);
   const helpRegion = useRef<HTMLDivElement>(null);
   useEffect(() => () => { request.current?.abort(); request.current = null; }, []);
-  useEffect(() => { if (report) resultHeading.current?.focus({ preventScroll: true }); }, [report]);
+  const checkedAt = report?.checkedAt;
+  useEffect(() => { if (checkedAt) resultHeading.current?.focus({ preventScroll: true }); }, [checkedAt]);
   useEffect(() => { if (showSelector) selectorField.current?.focus(); }, [showSelector]);
   useEffect(() => { if (showHelp) helpRegion.current?.focus(); }, [showHelp]);
 
@@ -85,10 +88,12 @@ export function BusinessEmailChecker() {
       setReport(null);
       return;
     }
-    setDomain(host); setReport(null); setError(""); setDkimError("");
+    setDomain(host); setReport(null); setError(""); setDkimError(""); setCompleted(0);
     setSelector(""); setShowSelector(false); setShowDetails(false); setCopyStatus("");
     void runCheck("domain", async signal => {
-      const checks = await checkEmailDns(host, "", signal);
+      const checks = await checkEmailDns(host, "", signal, undefined, (count) => {
+        if (request.current?.signal === signal) setCompleted(count);
+      });
       if (request.current?.signal === signal) setReport({ domain: host, selector: "", checkedAt: new Date().toISOString(), checks });
     });
   }
@@ -144,15 +149,31 @@ export function BusinessEmailChecker() {
         </form>
       </section>
 
-      {report && <section aria-labelledby="email-result-title" className="space-y-4">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="min-w-0">
-            <p className="break-all text-sm text-muted-foreground">{report.domain}</p>
-            <h2 ref={resultHeading} id="email-result-title" tabIndex={-1} className="mt-1 text-2xl font-semibold tracking-tight outline-none">{summaryTitle}</h2>
-            <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{summaryText}</p>
+      {(report || busy === "domain") && <section aria-labelledby="email-result-title" className="space-y-4 email-result-panel">
+        <div className="flex min-h-[84px] items-center justify-between gap-3">
+          <div className="min-w-0 flex-1">
+            <p className="break-all text-[13px] text-muted-foreground">{report?.domain ?? domain}</p>
+            <h2 ref={resultHeading} id="email-result-title" tabIndex={-1} className="mt-1 text-xl font-semibold leading-tight tracking-tight outline-none sm:text-2xl">{report ? summaryTitle : "Checking email records"}</h2>
+            <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground">{report ? summaryText : "Looking up MX, SPF and DMARC."}</p>
           </div>
-          <button type="button" onClick={copyReport} className={linkClass + " inline-flex items-center gap-1.5"}><Clipboard size={15} aria-hidden="true" />{copyStatus === "Copied" ? "Copied" : "Copy report"}</button>
+          <AnimatedCircularProgressBar value={report ? (busy === "dkim" ? 3 : report.selector ? 4 : 3) : completed} max={report && (report.selector || busy === "dkim") ? 4 : 3} />
         </div>
+        {!report ? (
+          <ul aria-hidden="true" className="email-check-surface divide-y divide-border/70 rounded-[24px] px-4 sm:px-5">
+            {Object.entries(names).map(([key, labels]) => (
+              <li key={key} className="flex min-h-[80px] items-center justify-between gap-3 py-4">
+                <div className="flex min-w-0 items-center gap-3">
+                  <span className="size-[22px] shrink-0 rounded-full border-2 border-border" />
+                  <div>
+                    <p className="text-[16px] font-semibold leading-snug tracking-tight">{labels[0]}</p>
+                    <p className="mt-0.5 text-[13px] text-muted-foreground">{labels[1]}</p>
+                  </div>
+                </div>
+                <span className="text-xs text-muted-foreground">{key === "dkim" ? "Optional" : "Checking"}</span>
+              </li>
+            ))}
+          </ul>
+        ) : <div key={report.checkedAt} className="email-result-reveal space-y-4">
         <ul className="email-check-surface divide-y divide-border/70 rounded-[24px] px-4 sm:px-5">
           {report.checks.map(check => {
             const Icon = check.status === "found" ? CheckCircle2 : check.status === "review" ? AlertCircle : CircleHelp;
@@ -195,9 +216,13 @@ export function BusinessEmailChecker() {
         </ul>
         <div className="flex flex-wrap items-center justify-between gap-x-3">
           <p className="text-[13px] text-muted-foreground">DNS check, not a delivery test.</p>
-          <button type="button" aria-expanded={showDetails} onClick={() => setShowDetails(v => !v)} className={linkClass}>{showDetails ? "Hide record details" : "View record details"}</button>
+          <div className="flex flex-wrap items-center gap-x-3">
+            <button type="button" aria-expanded={showDetails} onClick={() => setShowDetails(v => !v)} className={linkClass}>{showDetails ? "Hide details" : "Details"}</button>
+            <button type="button" onClick={copyReport} className={linkClass + " inline-flex items-center gap-1.5"}><Clipboard size={15} aria-hidden="true" />{copyStatus === "Copied" ? "Copied" : "Copy report"}</button>
+          </div>
         </div>
         <p role="status" className="text-sm text-muted-foreground empty:hidden">{copyStatus}</p>
+        </div>}
       </section>}
 
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b pb-4">

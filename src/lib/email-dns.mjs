@@ -151,13 +151,22 @@ export function assessDkim(dns, selector) {
   return result("dkim", "found", "Key found", "A non-empty public key is published for this selector. Only a real signed message can demonstrate whether DKIM verification succeeds.", records);
 }
 
-export async function checkEmailDns(domain, selector, signal, transport = fetch) {
+export async function checkEmailDns(domain, selector, signal, transport = fetch, onProgress) {
   if (normalizeDomain(domain) !== domain || normalizeSelector(selector, domain) !== selector) throw new Error("Invalid domain or selector");
+  const total = selector ? 4 : 3;
+  let completed = 0;
+  // Count settled lookups, including unavailable results, not successful checks.
+  const track = async (pending) => {
+    const value = await pending;
+    completed += 1;
+    onProgress?.(completed, total);
+    return value;
+  };
   const requests = [
-    lookupDns(domain, 15, signal, transport),
-    lookupDns(domain, 16, signal, transport),
-    lookupDns("_dmarc." + domain, 16, signal, transport),
-    selector ? lookupDns(selector + "._domainkey." + domain, 16, signal, transport) : Promise.resolve(null),
+    track(lookupDns(domain, 15, signal, transport)),
+    track(lookupDns(domain, 16, signal, transport)),
+    track(lookupDns("_dmarc." + domain, 16, signal, transport)),
+    selector ? track(lookupDns(selector + "._domainkey." + domain, 16, signal, transport)) : Promise.resolve(null),
   ];
   const [mx, spf, dmarc, dkim] = await Promise.all(requests);
   return [assessMx(mx), assessSpf(spf), assessDmarc(dmarc), assessDkim(dkim, selector)];

@@ -10,6 +10,7 @@ import { getNotePresentation, readingMinutes } from "@/lib/note-presentation";
 import { extractNoteHeadings, splitNoteLead } from "@/lib/note-reading";
 import { getNoteStarters, getErrorExample, hasContextualStarters } from "@/lib/note-helpers";
 import { NoteErrorExample } from "@/components/note-error-example";
+import { NoteWorkflow } from "@/components/note-workflow";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -102,6 +103,7 @@ export default async function Blog({
         </header>
         {lead && <div className="note-lead prose max-w-none dark:prose-invert" dangerouslySetInnerHTML={{ __html: lead }} />}
         {errorExample && <NoteErrorExample example={errorExample} />}
+        <NoteWorkflow slug={post.slug} />
         {!errorExample && hasContextualStarters(post.slug) && <p className="mb-6 text-sm"><a href="#get-help" className="font-medium text-[hsl(var(--note-accent))] underline underline-offset-4">Dealing with this right now? Tell me what’s happening.</a></p>}
         {showContents && (
           <nav aria-label="In this note" className="note-contents mb-7 rounded-[18px] p-4 sm:p-5">

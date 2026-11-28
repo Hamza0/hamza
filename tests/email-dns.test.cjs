@@ -70,3 +70,30 @@ test('fixed DNS endpoint, only 3 or 4 queries, no credential transmission, parti
   await assert.rejects(m.checkEmailDns('https://example.com', '', new AbortController().signal, transport));
   assert.equal(calls.length, 7);
 });
+
+
+test('progress reflects settled DNS requests, not skipped DKIM or success rate', async () => {
+  const m = await mod;
+  const pending = [];
+  const progress = [];
+  const transport = (url) => new Promise((resolve, reject) => {
+    const parsed = new URL(url);
+    pending.push({ name: parsed.searchParams.get('name'), type: Number(parsed.searchParams.get('type')), resolve, reject });
+  });
+  const result = m.checkEmailDns('example.com', '', new AbortController().signal, transport, (completed, total) => progress.push([completed, total]));
+  assert.equal(pending.length, 3);
+  assert.deepEqual(progress, []);
+  pending[2].reject(Error('resolver unavailable'));
+  pending[0].resolve({ ok: true, json: async () => reply(pending[0].name, pending[0].type) });
+  pending[1].resolve({ ok: true, json: async () => reply(pending[1].name, pending[1].type) });
+  const checks = await result;
+  assert.deepEqual(progress, [[1,3], [2,3], [3,3]]);
+  assert.equal(checks[2].status, 'unknown');
+  assert.equal(checks[3].status, 'skipped');
+  const withDkim = [];
+  await m.checkEmailDns('example.com', 's', new AbortController().signal, async url => {
+    const u = new URL(url);
+    return { ok: true, json: async () => reply(u.searchParams.get('name'), Number(u.searchParams.get('type'))) };
+  }, (completed, total) => withDkim.push([completed, total]));
+  assert.deepEqual(withDkim, [[1,4],[2,4],[3,4],[4,4]]);
+});

@@ -9,4 +9,4 @@ export function assessMx(dns: DnsLookup): EmailCheck;
 export function assessSpf(dns: DnsLookup): EmailCheck;
 export function assessDmarc(dns: DnsLookup): EmailCheck;
 export function assessDkim(dns: DnsLookup | null, selector: string): EmailCheck;
-export function checkEmailDns(domain: string, selector: string, signal: AbortSignal, transport?: typeof fetch): Promise<EmailCheck[]>;
+export function checkEmailDns(domain: string, selector: string, signal: AbortSignal, transport?: typeof fetch, onProgress?: (completed: number, total: number) => void): Promise<EmailCheck[]>;
