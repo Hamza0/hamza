@@ -34,7 +34,7 @@ export default function EmailCheckerPage() {
         isPartOf: { "@id": WEBSITE_ID },
         datePublished: "2026-11-28",
       }) }} />
-      <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Notes", path: "/blog" }, { name: "Business email checker", path }]} />
+      <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Tools", path: "/tools" }, { name: "Business email checker", path }]} />
       <header className="mx-auto max-w-xl space-y-3 text-center">
         <h1 className="page-opening-title text-balance text-[2.5rem] font-semibold leading-[1.06] tracking-[-0.045em] sm:text-[3.25rem]">Business email checker</h1>
         <p className="mx-auto max-w-md text-[17px] leading-relaxed text-muted-foreground">Find out why your business emails may not be arriving.</p>
@@ -50,6 +50,7 @@ export default function EmailCheckerPage() {
         <h2 id="email-notes" className="text-xl font-semibold tracking-tight">Common email problems</h2>
         <ul className="space-y-2">{related.map(note => <li key={note.path}><Link href={note.path} className="text-[15px] leading-relaxed text-primary underline-offset-4 hover:underline">{note.label}</Link></li>)}</ul>
       </section>
+      <div className="flex flex-wrap gap-x-4 gap-y-2 border-t pt-4 text-[14px]"><Link href="/tools/dns-checker" className="text-[hsl(var(--note-accent))] underline-offset-4 hover:underline">DNS checker</Link><Link href="/tools" className="text-[hsl(var(--note-accent))] underline-offset-4 hover:underline">All tools</Link></div>
     </main>
   );
 }

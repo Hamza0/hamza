@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Mail } from "lucide-react";
+import { ArrowRight, Wrench } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { NotesBrowser } from "@/components/notes-browser";
 import { getBlogPosts } from "@/data/blog";
@@ -59,11 +59,11 @@ export default async function BlogPage() {
         <h1 id="notes-title" className="page-opening-title text-[2.5rem] font-semibold leading-[1.06] tracking-[-0.045em] sm:text-[3.25rem]">Notes</h1>
         <p className="max-w-lg text-[17px] leading-relaxed text-muted-foreground">Practical answers for your website, business tools and software.</p>
       </header>
-      <Link href="/tools/business-email-checker" className="email-check-surface group mb-8 flex items-center gap-3 rounded-[22px] p-4 sm:gap-4 sm:p-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
-        <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-background text-[hsl(var(--note-accent))]"><Mail aria-hidden="true" className="size-5" strokeWidth={1.7} /></div>
+      <Link href="/tools" className="email-check-surface group mb-8 flex items-center gap-3 rounded-[22px] p-4 sm:gap-4 sm:p-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
+        <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-background text-[hsl(var(--note-accent))]"><Wrench aria-hidden="true" className="size-5" strokeWidth={1.7} /></div>
         <div className="min-w-0 flex-1">
-          <h2 className="text-[16px] font-semibold tracking-tight group-hover:text-[hsl(var(--note-accent))]">Free business email checker</h2>
-          <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">Check MX, SPF, DKIM and DMARC records.</p>
+          <h2 className="text-[16px] font-semibold tracking-tight group-hover:text-[hsl(var(--note-accent))]">Free website tools</h2>
+          <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">Email, DNS, website checks and launch checklists.</p>
         </div>
         <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-[hsl(var(--note-accent))]" />
       </Link>

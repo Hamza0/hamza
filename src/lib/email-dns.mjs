@@ -78,7 +78,7 @@ export function parseDnsReply(raw, name, type) {
     if (decoded.some(r => r === null)) return unavailable("A TXT record could not be decoded.");
     return { state: decoded.length ? "present" : allowed.size > 1 ? "unavailable" : "absent", records: [...new Set(decoded)], reason: allowed.size > 1 && !decoded.length ? "An alias was returned without a final TXT record." : "" };
   }
-  return { state: records.length ? "present" : allowed.size > 1 ? "unavailable" : "absent", records: [...new Set(records)], reason: allowed.size > 1 && !records.length ? "An alias was returned without a final MX record." : "" };
+  return { state: records.length ? "present" : allowed.size > 1 ? "unavailable" : "absent", records: [...new Set(records)], reason: allowed.size > 1 && !records.length ? "An alias was returned without the requested record." : "" };
 }
 
 export async function lookupDns(name, type, signal, transport = fetch) {

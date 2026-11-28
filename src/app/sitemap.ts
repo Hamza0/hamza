@@ -1,4 +1,5 @@
 import { servicePath, services } from "@/data/services";
+import { toolPath, tools } from "@/data/tools";
 import { getBlogPosts } from "@/data/blog";
 import { modificationDate } from "@/lib/publication";
 import { CASE_STUDY } from "@/lib/case-study";
@@ -49,9 +50,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.2,
     },
     {
-      url: `${SITE_URL}/tools/business-email-checker`,
+      url: `${SITE_URL}/tools`,
       lastModified: "2026-11-28",
     },
+    ...tools.map(tool => ({ url: SITE_URL + toolPath(tool), lastModified: "2026-11-28" })),
     ...services.map(service => ({
       url: SITE_URL + servicePath(service),
       lastModified: "2026-11-28",

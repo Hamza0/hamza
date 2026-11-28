@@ -11,6 +11,7 @@ import { extractNoteHeadings, splitNoteLead } from "@/lib/note-reading";
 import { getNoteStarters, getErrorExample, hasContextualStarters } from "@/lib/note-helpers";
 import { NoteErrorExample } from "@/components/note-error-example";
 import { NoteWorkflow } from "@/components/note-workflow";
+import { getRelatedTools, toolPath } from "@/data/tools";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -60,6 +61,7 @@ export default async function Blog({
   const minutes = readingMinutes(post.source);
   const headings = minutes >= 5 ? extractNoteHeadings(body) : [];
   const showContents = headings.length >= 4;
+  const relevantTools = getRelatedTools(post.slug).filter(tool => tool.kind !== "email");
 
   return (
     <main id="blog" className={`note-theme note-reading-page note-tone-${presentation.tone}`}>
@@ -118,6 +120,10 @@ export default async function Blog({
           dangerouslySetInnerHTML={{ __html: body }}
         />
       </article>
+      {relevantTools.length > 0 && <aside aria-label="Free tools for this problem" className="note-contents mt-6 rounded-[18px] p-4 sm:p-5">
+        <h2 className="text-[16px] font-semibold tracking-tight">Try a free tool</h2>
+        <ul className="mt-2 space-y-2">{relevantTools.map(tool => <li key={tool.slug}><Link href={toolPath(tool)} className="text-[14px] font-medium text-[hsl(var(--note-accent))] underline-offset-4 hover:underline">{tool.title}</Link><p className="mt-0.5 text-[13px] leading-relaxed text-muted-foreground">{tool.intro}</p></li>)}</ul>
+      </aside>}
       {post.slug === "google-business-profile-address-change-help" && (
         <section id="get-help" aria-labelledby="profile-enquiry-heading" className="mt-10 scroll-mt-6">
           <h2 id="profile-enquiry-heading" className="mb-3 text-xl font-semibold">Have a similar address issue?</h2>

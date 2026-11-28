@@ -738,3 +738,23 @@ html[data-portfolio-theme-transition="active"]::view-transition-new(root) {
   .email-progress-arc { transition: none; }
   .email-result-panel, .email-result-reveal, .note-flow-beam { animation: none; }
 }
+
+
+/* The tools directory reuses the same quiet neutral surfaces and small,
+   finite entrance motion as the portfolio. No permanent glow or gradients. */
+.tool-directory-card {
+  background: #f5f5f7;
+  border-color: transparent;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+.dark .tool-directory-card { background: #18181b; }
+@media (hover: hover) and (pointer: fine) {
+  .tool-directory-card:hover { border-color: hsl(var(--note-accent) / 0.35); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tool-indeterminate-ring { animation: tool-ring-spin 850ms linear infinite; }
+}
+@keyframes tool-ring-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .tool-directory-card { transition: none; }
+}
