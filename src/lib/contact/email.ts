@@ -32,9 +32,11 @@ export function createContactEmail(input: ContactDetails, submittedAt: number) {
   const received = new Date(submittedAt);
   const timestamp = `${received.toISOString().slice(0, 19).replace("T", " ")} UTC`;
   const date = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(received);
-  const subject = `Portfolio enquiry · ${category.subject}`;
+  const quickUrgent = input.category === "project" && input.context === "Urgent website or app help";
+  const quickGeneral = input.category === "project" && input.context === "Website or app enquiry";
+  const subject = quickUrgent ? "Urgent website or app enquiry" : `Portfolio enquiry · ${category.subject}`;
   const unnamed = input.name === "Not provided";
-  const contextLabel = input.category === "project" && unnamed ? "Note / topic" : category.contextLabel;
+  const contextLabel = quickUrgent || quickGeneral ? "Enquiry type" : input.category === "project" && unnamed ? "Note / topic" : category.contextLabel;
   const text = `Hamza Shakeel\nPortfolio inbox\n\nNew enquiry\n${category.label} · ${date}\n\nReply to\n${unnamed ? "" : input.name + "\n"}${input.email}\n\n${contextLabel}\n${input.context}\n\n${category.messageLabel}\n${input.message}\n\nReply directly to this email to contact the sender.\n\nReceived via hamzashakeel.ca\n${timestamp}`;
   const html = frame(subject, "Portfolio inbox", `
 <h1 style="${heading}">New enquiry</h1>

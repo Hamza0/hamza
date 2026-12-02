@@ -758,3 +758,37 @@ html[data-portfolio-theme-transition="active"]::view-transition-new(root) {
 @media (prefers-reduced-motion: reduce) {
   .tool-directory-card { transition: none; }
 }
+
+
+/* Work with me only: a single edge-to-edge hit area, with inset separators.
+   Desktop hover never sticks to a row on a touch device. */
+#services .service-list > li { position: relative; }
+#services .service-list > li + li::before {
+  content: "";
+  position: absolute;
+  inset: 0 1rem auto;
+  border-top: 1px solid hsl(var(--border) / 0.7);
+  pointer-events: none;
+  z-index: 1;
+}
+#services .service-row {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+#services .service-row:active { background: hsl(var(--foreground) / 0.055); }
+#services .service-row:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: -3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  #services .service-row:hover { background: hsl(var(--foreground) / 0.035); }
+  #services .service-row:hover :is(.service-row-title, .service-row-arrow) { color: #0066cc; }
+  .dark #services .service-row:hover :is(.service-row-title, .service-row-arrow) { color: #64b5ff; }
+}
+@media (min-width: 640px) {
+  #services .service-list > li + li::before { inset-inline: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #services .service-row { transition: none; }
+}

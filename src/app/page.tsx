@@ -5,7 +5,7 @@ import { NotePinboardCard } from "@/components/note-pinboard-card";
 import { getNotePresentation, readingMinutes } from "@/lib/note-presentation";
 import { ResumeCard } from "@/components/resume-card";
 import { HeroLanyard } from "@/components/hero-lanyard";
-import { ContactButton } from "@/components/contact-provider";
+import { ContactButton, ServiceContactActions } from "@/components/contact-provider";
 import { contactFormAvailable } from "@/lib/contact/config";
 import { servicePath, services } from "@/data/services";
 import { DATA } from "@/data/resume";
@@ -167,16 +167,17 @@ export default async function Page() {
 
       <section aria-labelledby="services-title" id="services">
         <h2 id="services-title" className={SECTION_TITLE}>Work with me</h2>
-        <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-muted-foreground">Website repairs, WordPress development and web app support in the Greater Toronto Area and remotely.</p>
-        <ul className="portfolio-project-featured mt-4 divide-y divide-border/70 rounded-[20px] px-4 sm:px-5">
+        <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-muted-foreground">Need to fix or improve your website or app? I help businesses in Toronto, Mississauga and remotely.</p>
+        <ServiceContactActions />
+        <ul className="service-list portfolio-project-featured mt-4 overflow-hidden rounded-[20px] border border-border/50">
           {services.map(service => (
             <li key={service.slug}>
-              <Link href={servicePath(service)} className="group -mx-2 flex items-center gap-3 rounded-xl px-2 py-3.5 transition-colors hover:bg-background/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none">
+              <Link href={servicePath(service)} className="service-row flex min-h-[64px] items-center gap-3 px-4 py-3.5 sm:px-5">
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-[16px] font-semibold leading-snug tracking-tight group-hover:text-primary dark:group-hover:text-[#64b5ff]">{service.title}</h3>
+                  <h3 className="service-row-title text-[16px] font-semibold leading-snug tracking-tight">{service.title}</h3>
                   <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">{SERVICE_SUMMARIES[service.slug]}</p>
                 </div>
-                <ArrowUpRight className="size-4 shrink-0 text-muted-foreground group-hover:text-primary dark:group-hover:text-[#64b5ff]" aria-hidden="true" />
+                <ArrowUpRight className="service-row-arrow size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
               </Link>
             </li>
           ))}
