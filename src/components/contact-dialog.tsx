@@ -8,12 +8,13 @@ import { Check, Plus, X } from "lucide-react";
 import type { NoteStarter } from "@/lib/note-helpers";
 import { hasNoteStarter, toggleNoteStarter } from "@/lib/contact/note-starters";
 import Script from "next/script";
+import Image from "next/image";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 
 declare global {
   interface Window {
     turnstile?: {
-      render: (element: HTMLElement, options: { sitekey: string; action: string; theme: string; callback: (token: string) => void; "expired-callback": () => void; "error-callback": () => void }) => string;
+      render: (element: HTMLElement, options: { sitekey: string; action: string; theme: string; appearance?: "always" | "interaction-only"; size?: "normal" | "compact" | "flexible"; callback: (token: string) => void; "expired-callback": () => void; "error-callback": () => void }) => string;
       remove: (id: string) => void;
       reset: (id: string) => void;
     };
@@ -85,14 +86,16 @@ export default function ContactDialog({ open, onOpenChange, restoreFocus, inline
     if (!verificationActive || !scriptReady || success || !challenge.current || !window.turnstile) return;
     try {
       widget.current = window.turnstile.render(challenge.current, {
-        sitekey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!, action: "portfolio_contact", theme: "auto",
+        sitekey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY!, action: "portfolio_contact",
+        theme: isQuick ? (document.documentElement.classList.contains("dark") ? "dark" : "light") : "auto",
+        ...(isQuick ? { appearance: "interaction-only" as const, size: challenge.current.clientWidth >= 300 ? "flexible" as const : "compact" as const } : {}),
         callback: value => { setToken(value); setVerificationError(false); },
         "expired-callback": () => { setToken(""); setStatus("Verification expired. Please verify again."); },
         "error-callback": () => { setToken(""); setVerificationError(true); },
       });
     } catch { setVerificationError(true); }
     return () => { if (widget.current) window.turnstile?.remove(widget.current); widget.current = undefined; setToken(""); };
-  }, [verificationActive, scriptReady, success]);
+  }, [verificationActive, scriptReady, success, isQuick]);
   useEffect(() => {
     if (!cooldown) return;
     const timer = setInterval(() => setCooldown(value => Math.max(0, value - 1)), 1000);
@@ -190,8 +193,21 @@ export default function ContactDialog({ open, onOpenChange, restoreFocus, inline
             </div>
           </div>
         ) : !isQuick ? <p className="mb-2 text-xs tabular-nums text-muted-foreground">{step} of 2</p> : null}
-        <Heading ref={title} tabIndex={-1} id={isInline ? `${fieldId}-heading` : undefined} className={isInline ? "text-xl font-semibold tracking-tight outline-none" : "pr-8 text-xl font-semibold tracking-tight outline-none"}>{isInline ? (step === 1 ? "What’s happening?" : "Where can I reach you?") : isQuick ? (quick === "urgent" ? "Need urgent help?" : "How can I help?") : (step === 1 ? "What brings you here?" : selected?.title)}</Heading>
-        <Description className="mt-2 text-sm text-muted-foreground">{isInline ? (step === 1 ? "You don’t need to know the cause. Tell me what you’re trying to do and where it gets stuck." : "I’ll use your email to reply about this issue.") : isQuick ? (quick === "urgent" ? "Tell me what stopped working. I’ll review your message and confirm my availability." : "Tell me a little about your website or business. You don’t need to know the technical details.") : (step === 1 ? "Have a project, role, or collaboration in mind? Tell me a little about it." : selected?.description)}</Description>
+        {isQuick ? (
+          <>
+            <div className="flex items-center gap-3 pr-8">
+              <Image src="/hamza-portrait.webp" alt="" width={44} height={44} className="size-11 shrink-0 rounded-full border border-border/70 object-cover" />
+              <div className="min-w-0">
+                <Heading ref={title} tabIndex={-1} className="text-xl font-semibold leading-tight tracking-tight outline-none">{quick === "urgent" ? "Need urgent help?" : "How can I help?"}</Heading>
+                <p className="mt-1 text-xs font-medium text-muted-foreground">Hamza Shakeel</p>
+              </div>
+            </div>
+            <Description className="mt-3 text-sm leading-relaxed text-muted-foreground">{quick === "urgent" ? "Tell me what’s wrong. I’ll confirm my availability." : "Tell me what you’d like to improve."}</Description>
+          </>
+        ) : <>
+        <Heading ref={title} tabIndex={-1} id={isInline ? `${fieldId}-heading` : undefined} className={isInline ? "text-xl font-semibold tracking-tight outline-none" : "pr-8 text-xl font-semibold tracking-tight outline-none"}>{isInline ? (step === 1 ? "What’s happening?" : "Where can I reach you?") : (step === 1 ? "What brings you here?" : selected?.title)}</Heading>
+        <Description className="mt-2 text-sm text-muted-foreground">{isInline ? (step === 1 ? "You don’t need to know the cause. Tell me what you’re trying to do and where it gets stuck." : "I’ll use your email to reply about this issue.") : (step === 1 ? "Have a project, role, or collaboration in mind? Tell me a little about it." : selected?.description)}</Description>
+        </>}
         {isInline && step === 1 ? <form key="note-problem" className="contact-step mt-5 space-y-4" onSubmit={continueInline}>
           <label htmlFor={`${fieldId}-problem`} className="sr-only">What’s happening?</label>
           <textarea id={`${fieldId}-problem`} name="message" required minLength={CONTACT_LIMITS.messageMin} maxLength={CONTACT_LIMITS.message} rows={4} value={fields.message} onChange={event => { setFields(value => ({ ...value, message: event.target.value })); setStatus(""); }} placeholder="Tell me a little about it. A website or app link helps." className={`${fieldClass} note-message-field block min-h-[108px] resize-y rounded-xl p-3 leading-relaxed`} />
@@ -233,21 +249,20 @@ export default function ContactDialog({ open, onOpenChange, restoreFocus, inline
         </form> : step === 1 ? <form className="contact-step mt-6 space-y-4" onSubmit={event => { event.preventDefault(); if (category) { setStep(2); setStatus(""); } }}>
           <fieldset className="space-y-2" disabled={attempt.current.uncertain}><legend className="sr-only">Enquiry type</legend>{OPTIONS.map(option => <label key={option} className="flex min-h-12 cursor-pointer items-center gap-3 rounded-md border p-3 text-sm has-[:checked]:border-primary"><input type="radio" name="category" value={option} checked={category === option} onChange={() => { if (category !== option) setFields(value => ({ ...value, context: "" })); setCategory(option); }} required className="accent-primary" />{CONTACT_CATEGORIES[option].label}</label>)}</fieldset>
           <Button type="submit" className="w-full" disabled={!category}>Continue</Button>
-        </form> : <form key="contact-details" className="contact-step mt-5 space-y-3" aria-busy={sending} onFocusCapture={() => { if (isInline && !started) { setStarted(true); trackEvent("contact_open", { location: "section", category: "project" }); } }} onSubmit={submit} onInvalid={() => setStatus("Please check the required fields.")}>
+        </form> : <form key="contact-details" className={isQuick ? "contact-step mt-4 space-y-3" : "contact-step mt-5 space-y-3"} aria-busy={sending} onFocusCapture={() => { if (isInline && !started) { setStarted(true); trackEvent("contact_open", { location: "section", category: "project" }); } }} onSubmit={submit} onInvalid={() => setStatus("Please check the required fields.")}>
           {!isInline && !isQuick && <div><label htmlFor={`${fieldId}-name`} className="block text-sm">Name</label><input id={`${fieldId}-name`} name="name" autoComplete="name" placeholder="Your name" required maxLength={CONTACT_LIMITS.name} value={fields.name} readOnly={sending || attempt.current.uncertain} onChange={event => setFields(value => ({ ...value, name: event.target.value }))} className={fieldClass} /></div>}
-          <div><label htmlFor={`${fieldId}-email`} className="block text-sm">Email</label><input id={`${fieldId}-email`} name="email" type="email" inputMode="email" autoComplete="email" placeholder="you@example.com" required maxLength={CONTACT_LIMITS.email} value={fields.email} readOnly={sending || attempt.current.uncertain} onChange={event => setFields(value => ({ ...value, email: event.target.value }))} className={isInline ? `${fieldClass} note-message-field rounded-xl py-3` : fieldClass} /></div>
+          <div><label htmlFor={`${fieldId}-email`} className="block text-sm">Email</label><input id={`${fieldId}-email`} name="email" type="email" inputMode="email" autoComplete="email" placeholder="you@example.com" required maxLength={CONTACT_LIMITS.email} value={fields.email} readOnly={sending || attempt.current.uncertain} onChange={event => setFields(value => ({ ...value, email: event.target.value }))} className={isInline || isQuick ? `${fieldClass} note-message-field rounded-xl py-3` : fieldClass} /></div>
           {!isInline && !isQuick && <div><label htmlFor={`${fieldId}-context`} className="block text-sm">{selected?.contextLabel}</label><input id={`${fieldId}-context`} name="context" autoComplete="off" placeholder={selected?.contextPlaceholder} required maxLength={CONTACT_LIMITS.context} value={fields.context} readOnly={sending || attempt.current.uncertain} onChange={event => setFields(value => ({ ...value, context: event.target.value }))} className={fieldClass} /></div>}
-          {!isInline && <div><label htmlFor={`${fieldId}-message`} className="block text-sm">{isQuick ? "What do you need help with?" : selected?.messageLabel}</label><textarea id={`${fieldId}-message`} name="message" placeholder={isQuick ? "Tell me what you need help with. Your website link helps, if you have one." : selected?.messagePlaceholder} required minLength={CONTACT_LIMITS.messageMin} maxLength={CONTACT_LIMITS.message} rows={4} value={fields.message} readOnly={sending || attempt.current.uncertain} onChange={event => setFields(value => ({ ...value, message: event.target.value }))} className={`${fieldClass} block`} /></div>}
-          {isQuick && <p className="text-xs leading-relaxed text-muted-foreground">Please leave out passwords and private customer information.</p>}
+          {!isInline && <div><label htmlFor={`${fieldId}-message`} className="block text-sm">{isQuick ? "Message" : selected?.messageLabel}</label><textarea id={`${fieldId}-message`} name="message" placeholder={isQuick ? (quick === "urgent" ? "What happened? Include your website link, if available." : "What would you like to improve?") : selected?.messagePlaceholder} required minLength={CONTACT_LIMITS.messageMin} maxLength={CONTACT_LIMITS.message} rows={isQuick ? 3 : 4} value={fields.message} readOnly={sending || attempt.current.uncertain} onChange={event => setFields(value => ({ ...value, message: event.target.value }))} className={isQuick ? `${fieldClass} note-message-field block resize-y rounded-xl py-3` : `${fieldClass} block`} /></div>}
           <div hidden aria-hidden="true"><label>Leave this blank<input name="website" tabIndex={-1} autoComplete="off" value={fields.website} onChange={event => setFields(value => ({ ...value, website: event.target.value }))} /></label></div>
           {verificationActive && <Script id="contact-turnstile" src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="afterInteractive" onLoad={() => { setScriptReady(true); setVerificationError(false); }} onReady={() => { setScriptReady(true); setVerificationError(false); }} onError={() => setVerificationError(true)} />}
-          <div ref={challenge} aria-label="Spam verification" />
+          <div className={isQuick ? "max-w-full" : undefined} ref={challenge} aria-label="Spam verification" />
           {verificationError && <p role="alert" className="text-sm">Verification could not load. Please retry later or use <a href="https://www.linkedin.com/in/mianhamza" className="underline">LinkedIn</a>.</p>}
-          {verificationActive && !token && !verificationError && <p className="text-xs text-muted-foreground">Complete the spam verification to send.</p>}
+          {verificationActive && !token && !verificationError && <p role="status" className="text-xs text-muted-foreground">{isQuick ? "Verifying…" : "Complete the spam verification to send."}</p>}
           <p role="status" aria-live="polite" aria-atomic="true" className="text-sm empty:hidden">{status}</p>
           {cooldown > 0 && <p aria-live="off" className="text-xs text-muted-foreground">Try again in {cooldown}s.</p>}
           <div className="flex gap-3">{!isQuick && <Button type="button" variant="outline" className={isInline ? "h-11 rounded-full shadow-none" : undefined} disabled={sending || (isInline && attempt.current.uncertain)} onClick={() => { if (isInline) goBackInline(); else { setStep(1); setStatus(""); } }}>Back</Button>}<Button type="submit" className={isInline || isQuick ? "h-11 flex-1 rounded-full" : "flex-1"} disabled={sending || !token || cooldown > 0}>{sending ? "Sending…" : "Send message"}</Button></div>
-          <p className="text-xs leading-relaxed text-muted-foreground">{(isInline || isQuick) && <>I use your email to reply. <a href="/privacy" className="underline underline-offset-2">Privacy</a>. </>}Prefer another route? <a href="https://www.linkedin.com/in/mianhamza" className="underline">Message me on LinkedIn</a>.</p>
+          {isQuick ? <p className="text-xs leading-relaxed text-muted-foreground">No passwords or private details. <a href="/privacy" className="underline underline-offset-2">Privacy</a> · <a href="https://www.linkedin.com/in/mianhamza" className="underline underline-offset-2">LinkedIn</a></p> : <p className="text-xs leading-relaxed text-muted-foreground">{isInline && <>I use your email to reply. <a href="/privacy" className="underline underline-offset-2">Privacy</a>. </>}Prefer another route? <a href="https://www.linkedin.com/in/mianhamza" className="underline">Message me on LinkedIn</a>.</p>}
         </form>}
         </>}
 
@@ -259,9 +274,9 @@ export default function ContactDialog({ open, onOpenChange, restoreFocus, inline
   return <Dialog.Root open={open} onOpenChange={onOpenChange}>
     <Dialog.Portal>
       <Dialog.Overlay className="fixed inset-0 z-[60] bg-black/40" />
-      <Dialog.Content className="contact-dialog fixed left-1/2 top-1/2 z-[61] flex w-[calc(100%_-_2rem)] max-w-[460px] max-h-[calc(100dvh_-_2rem)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-xl border bg-background shadow-xl" style={viewport ? { maxHeight: Math.max(120, viewport.height - 32), top: viewport.top + viewport.height / 2 } : undefined} onOpenAutoFocus={event => { event.preventDefault(); title.current?.focus(); }} onCloseAutoFocus={event => { event.preventDefault(); restoreFocus(); }}>
+      <Dialog.Content className={`contact-dialog fixed left-1/2 top-1/2 z-[61] flex w-[calc(100%_-_2rem)] max-w-[460px] max-h-[calc(100dvh_-_2rem)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden border bg-background shadow-xl ${isQuick ? "rounded-[24px]" : "rounded-xl"}`} style={viewport ? { maxHeight: Math.max(120, viewport.height - 32), top: viewport.top + viewport.height / 2 } : undefined} onOpenAutoFocus={event => { event.preventDefault(); title.current?.focus(); }} onCloseAutoFocus={event => { event.preventDefault(); restoreFocus(); }}>
         <Dialog.Close asChild><button type="button" aria-label="Close contact dialog" className="absolute right-3 top-3 z-10 flex size-10 items-center justify-center rounded-md bg-background hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"><X size={18} aria-hidden="true" /></button></Dialog.Close>
-        <div className="contact-dialog-scroll min-h-0 overflow-y-auto overscroll-contain p-5 sm:p-7">
+        <div className={`contact-dialog-scroll min-h-0 overflow-y-auto overscroll-contain ${isQuick ? "p-5 sm:p-6" : "p-5 sm:p-7"}`}>
         {formContent}
         </div>
       </Dialog.Content>
