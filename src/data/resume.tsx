@@ -11,7 +11,7 @@ export const DATA = {
   professionalLabel: PROFILE.role,
   heroHeadline: "Web apps · Systems integration",
   heroDescription:
-    "I design, build and support software that helps your team get work done. Based in the Greater Toronto Area, working with React, TypeScript, PostgreSQL and WordPress.",
+    "I design, build and support software that helps businesses serve their customers, simplify everyday work and grow.",
   projectsTitle: "Selected Work",
   projectsIntro:
     "Websites and software I’ve built and improved.",

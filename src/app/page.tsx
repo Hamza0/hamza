@@ -167,7 +167,7 @@ export default async function Page() {
 
       <section aria-labelledby="services-title" id="services">
         <h2 id="services-title" className={SECTION_TITLE}>Work with me</h2>
-        <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-muted-foreground">Based in the Greater Toronto Area (GTA). Available remotely.</p>
+        <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-muted-foreground">Working across the GTA and remotely.</p>
         <ServiceContactActions />
         <ul className="service-list portfolio-project-featured mt-4 overflow-hidden rounded-[20px] border border-border/50">
           {services.map(service => (

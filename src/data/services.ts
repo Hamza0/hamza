@@ -1,9 +1,9 @@
 export const services = [
   {
     slug: "website-repair-toronto",
-    title: "Website repair in Toronto",
-    description: "Website repair in Toronto and the GTA: get help with a website that won't load, SSL errors, broken contact forms or Shopify checkout problems.",
-    intro: "Need someone to fix your existing website? I help businesses in Toronto and the Greater Toronto Area investigate broken websites, missing enquiries, SSL warnings and checkout problems. Tell me what your customers are experiencing. I’ll work out where the problem starts and discuss the repair with you before making changes.",
+    title: "Website repair",
+    description: "Website repair in the Greater Toronto Area and remotely. Get help with broken pages, SSL errors, contact forms and Shopify checkout problems.",
+    intro: "Website down, missing enquiries or checkout not working? Tell me what is happening. I’ll investigate the issue and discuss the best way to fix it before making changes.",
     areas: ["Toronto", "Greater Toronto Area"],
     heading: "Where does the customer get stuck?",
     sections: [
@@ -29,9 +29,9 @@ export const services = [
   },
   {
     slug: "wordpress-development-toronto-mississauga",
-    title: "WordPress development in Toronto and Mississauga",
-    description: "WordPress developer in Toronto and Mississauga for website support, Elementor fixes, plugin troubleshooting, WooCommerce and custom PHP development.",
-    intro: "I’m a WordPress developer working with businesses and agencies in Toronto and Mississauga. I can help with an existing website that needs a repair, ongoing WordPress support, Elementor changes or a new feature for your WooCommerce store. Tell me what you need to improve and who will use the website.",
+    title: "WordPress development",
+    description: "WordPress development in the Greater Toronto Area and remotely. Website redesigns, Elementor, WooCommerce, custom features and ongoing support.",
+    intro: "From a fresh design to a new store feature, I help businesses and agencies get more from their existing WordPress websites. Tell me what you’d like to improve.",
     areas: ["Toronto", "Mississauga"],
     heading: "What needs to change in WordPress?",
     sections: [
@@ -57,9 +57,9 @@ export const services = [
   },
   {
     slug: "existing-web-application-development-support",
-    title: "Existing web application development and support",
+    title: "Web app development and support",
     description: "Get help fixing or finishing an existing Lovable, React or Supabase web app, including login, database, API integration, Stripe and deployment issues.",
-    intro: "Need a developer to fix or finish an existing web app? I work with React, TypeScript and Supabase, and can help assess an AI-built application from tools such as Lovable. Whether you have a broken login, unfinished backend, payment integration or new feature to add, we can start with the code and application you already have.",
+    intro: "Have an app that needs fixing, finishing or improving? Whether it was built from scratch or with AI tools like Lovable, I can review what you have and help you take the next step.",
     areas: ["Greater Toronto Area"],
     heading: "Start with one workflow",
     sections: [

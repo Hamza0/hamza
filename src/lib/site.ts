@@ -13,5 +13,5 @@ export const PROFILE = {
     linkedin: "https://www.linkedin.com/in/mianhamza",
     github: "https://github.com/Hamza0",
   },
-  description: "Hamza Shakeel is a software developer in the Greater Toronto Area, Ontario, Canada, and founder of Coded Square. He brings 7+ years of experience designing, building and supporting web applications, connected business systems and websites using React, TypeScript, PostgreSQL and WordPress.",
+  description: "Hamza Shakeel is a software developer in the Greater Toronto Area, Ontario, Canada, and founder of Coded Square. He brings 7+ years of experience designing, building and supporting websites, web applications, data tools and connected business systems.",
 };
