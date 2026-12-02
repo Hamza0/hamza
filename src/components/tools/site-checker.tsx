@@ -93,7 +93,7 @@ export function SiteChecker({kind,enabled}:{kind:Kind;enabled:boolean}) {
       try{
         const options={
           sitekey:process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY||"",
-          action:"portfolio_site_probe",theme:"auto",appearance:"interaction-only",
+          action:"portfolio_site_probe",theme:"auto",appearance:"interaction-only" as const,
           callback:async(token:string)=>{
             if(!live||started)return;
             started=true;clearTimeout(timer);setStage("check");
