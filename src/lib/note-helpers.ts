@@ -8,6 +8,11 @@ export type ErrorExample = {
 export type NoteStarter = { label: string; message: string };
 
 const starters: Record<string, readonly NoteStarter[]> = {
+  "website-redesign-turn-visitors-into-customers": [
+    { label: "Refresh my website", message: "I would like to give my existing website a fresh look and make it easier for customers to use." },
+    { label: "Get more enquiries", message: "I would like my website to bring in more enquiries, calls or bookings." },
+    { label: "Review my website", message: "I am not sure what needs improving and would appreciate your advice." },
+  ],
   "shopify-discount-code-not-working": [{"label":"Discount code invalid","message":"My Shopify store says my discount code is invalid."}, {"label":"Discount not applying","message":"Customers are not receiving the advertised discount."}, {"label":"Urgent: sale affected","message":"I have an active promotion and customers are having trouble checking out."}],
   "elementor-editor-not-loading": [{"label":"Editor keeps loading","message":"My Elementor editor is stuck on the loading screen."}, {"label":"Blank editor","message":"I see a blank or gray screen when editing a WordPress page."}, {"label":"After an update","message":"Elementor stopped working after I updated WordPress or a plugin."}],
   "google-business-profile-suspended": [{"label":"Profile suspended","message":"Google has suspended my business profile."}, {"label":"Appeal help","message":"I need help understanding the reason for my Google Business Profile suspension."}, {"label":"Listing disappeared","message":"My customers can no longer find my business listing after a restriction."}],

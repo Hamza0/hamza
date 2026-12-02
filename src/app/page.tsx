@@ -47,6 +47,7 @@ export default async function Page() {
   // Hand-picked for owners who need help with an existing website or app.
   // New publication dates do not displace these useful starting points.
   const featuredSlugs = [
+    "website-redesign-turn-visitors-into-customers",
     "fix-existing-website-without-rebuild",
     "fix-existing-lovable-app",
     "google-business-profile-address-change-help",

@@ -2,8 +2,8 @@ export const SITE_URL = "https://www.hamzashakeel.ca";
 
 // Editorial dates describe actual page changes, never the build time.
 // ProfilePage requires an ISO 8601 date-time with timezone; keep this at the last substantive profile edit (Git commit time).
-export const SITE_UPDATED_AT = "2026-11-28T14:55:45Z";
-export const NOTES_UPDATED_AT = "2026-11-28";
+export const SITE_UPDATED_AT = "2026-12-02T21:05:00Z";
+export const NOTES_UPDATED_AT = "2026-12-02";
 
 export const PROFILE = {
   name: "Hamza Shakeel",

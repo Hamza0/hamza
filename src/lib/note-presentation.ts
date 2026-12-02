@@ -14,6 +14,7 @@ const topics = {
 } satisfies Record<string, NoteTopic>;
 
 const noteTopics: Record<string, keyof typeof topics> = {
+  "website-redesign-turn-visitors-into-customers": "web",
   "shopify-discount-code-not-working": "systems",
   "elementor-editor-not-loading": "web",
   "google-business-profile-suspended": "search",
@@ -76,6 +77,7 @@ const noteTopics: Record<string, keyof typeof topics> = {
 };
 
 const noteCallsToAction: Record<string, Pick<NoteTopic, "ctaTitle" | "ctaDescription">> = {
+  "website-redesign-turn-visitors-into-customers": { ctaTitle: "Let’s make your website work better for your business", ctaDescription: "Share your website and what you would like to improve. We can take it from there." },
   "shopify-discount-code-not-working": { ctaTitle: "Is your promotion not working?", ctaDescription: "Tell me which discount is affected and what customers see at checkout." },
   "elementor-editor-not-loading": { ctaTitle: "Having trouble editing your website?", ctaDescription: "Share the page and what you see when you try to edit it." },
   "google-business-profile-suspended": { ctaTitle: "Has Google restricted your business listing?", ctaDescription: "Tell me what the notification says and how your business is affected." },
