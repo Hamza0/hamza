@@ -1,0 +1,52 @@
+import Image from "next/image";
+
+// Genuine vector brand marks sourced from Simple Icons (CC0-1.0), except
+// OpenAI, which uses the existing portfolio SVG. Trademarks belong to their owners.
+type Tech = "react" | "nextdotjs" | "typescript" | "javascript" | "postgresql" | "wordpress" | "shopify" | "woocommerce" | "elementor" | "supabase" | "cloudflare" | "google" | "openai";
+
+const coreMarks: Record<string, readonly Tech[] | undefined> = {
+  "TypeScript / JavaScript": ["typescript", "javascript"],
+  "React / Next.js": ["react", "nextdotjs"],
+  "SQL / PostgreSQL": ["postgresql"],
+};
+
+// Only explicit, relevant technologies. General business notes stay text-only.
+const noteMarks: Record<string, Tech | undefined> = {
+  "chatgpt-search-small-business-visibility": "openai",
+  "chatgpt-for-small-business-owners": "openai",
+  "shopify-discount-code-not-working": "shopify",
+  "shopify-checkout-payment-not-working": "shopify",
+  "elementor-editor-not-loading": "elementor",
+  "wordpress-critical-error-help": "wordpress",
+  "wordpress-form-sent-but-no-email": "wordpress",
+  "wordpress-slow-after-update": "wordpress",
+  "woocommerce-payment-succeeded-order-pending": "woocommerce",
+  "woocommerce-no-shipping-options": "woocommerce",
+  "woocommerce-payment-methods-missing": "woocommerce",
+  "cloudflare-error-522-website-down": "cloudflare",
+  "google-business-profile-suspended": "google",
+  "google-business-profile-address-change-help": "google",
+  "google-business-profile-not-showing-maps": "google",
+  "google-crawled-page-not-indexed": "google",
+  "google-dangerous-site-warning": "google",
+  "google-product-price-mismatch": "google",
+  "why-google-shows-old-website-text": "google",
+};
+
+function Mark({ name, size = 16 }: { name: Tech; size?: number }) {
+  return <Image src={`/tech/${name}.svg`} alt="" aria-hidden="true" width={size} height={size} unoptimized className="shrink-0 object-contain opacity-80 dark:invert" />;
+}
+
+export function CoreSkillMark({ skill }: { skill: string }) {
+  const marks = coreMarks[skill];
+  return (
+    <span aria-hidden="true" className="mt-0.5 flex h-[18px] w-[34px] shrink-0 items-center gap-1">
+      {marks ? marks.map(name => <Mark key={name} name={name} size={15} />) : <span className="ml-1 size-1.5 rounded-full bg-muted-foreground/60" />}
+    </span>
+  );
+}
+
+export function NoteTechMark({ slug }: { slug: string }) {
+  const name = noteMarks[slug];
+  return name ? <Mark name={name} size={14} /> : null;
+}

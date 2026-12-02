@@ -16,6 +16,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
+import { NoteTechMark } from "@/components/tech-mark";
 
 // Notes are published from local content at build time. Unknown slugs must 404
 // before metadata generation tries to read a file that does not exist.
@@ -84,7 +85,7 @@ export default async function Blog({
       <article className="note-article">
         <header className="mb-7 sm:mb-8">
           <div className="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] font-medium text-muted-foreground">
-            <span className="text-[hsl(var(--note-accent))]">{presentation.label}</span>
+            <span className="inline-flex items-center gap-1.5 text-[hsl(var(--note-accent))]"><NoteTechMark slug={post.slug} />{presentation.label}</span>
             <span aria-hidden="true">·</span>
             <span>{minutes} min read</span>
             {post.metadata.dateLabel && <><span aria-hidden="true">·</span><span>{post.metadata.dateLabel}</span></>}

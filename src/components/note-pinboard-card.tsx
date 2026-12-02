@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import { NoteTechMark } from "@/components/tech-mark";
 
 export type NotePinboardCardProps = {
   slug: string;
@@ -20,7 +21,7 @@ export function NotePinboardCard({ slug, title, summary, minutes, topic, compact
     >
       <div className="min-w-0 flex-1">
         <div className="mb-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] font-medium text-muted-foreground">
-          {topic && <><span>{topic}</span><span aria-hidden="true">·</span></>}
+          {topic && <><span className="inline-flex items-center gap-1.5"><NoteTechMark slug={slug} />{topic}</span><span aria-hidden="true">·</span></>}
           <span>{minutes} min read</span>
         </div>
         <h3 id={titleId} className={"text-pretty font-semibold leading-snug tracking-[-0.02em] text-foreground group-hover:text-[hsl(var(--note-accent))] " + (compact ? "text-[16px] sm:text-[17px]" : "text-[18px] sm:text-[19px]")}>{title}</h3>

@@ -1,4 +1,6 @@
 import BlurFade from "@/components/magicui/blur-fade";
+import { TopFlickeringGrid } from "@/components/magicui/top-flickering-grid";
+import { CoreSkillMark } from "@/components/tech-mark";
 import { DiaTextReveal } from "@/components/ui/dia-text-reveal";
 import { ProjectCard } from "@/components/project-card";
 import { NotePinboardCard } from "@/components/note-pinboard-card";
@@ -130,7 +132,8 @@ export default async function Page() {
         }}
       />
       <section id="hero">
-        <div className="mx-auto w-full max-w-2xl space-y-8">
+        <TopFlickeringGrid />
+        <div className="relative z-[1] mx-auto w-full max-w-2xl space-y-8">
           <div className="grid grid-cols-[minmax(0,1fr)_88px] items-center gap-x-3 gap-y-1.5 sm:flex sm:items-start sm:gap-2 sm:justify-between">
             <div className="contents sm:flex sm:flex-col min-w-0 flex-1 sm:space-y-1.5">
               <BlurFade {...HERO_REVEAL_PROPS} delay={0.02}
@@ -304,7 +307,7 @@ export default async function Page() {
                 <ul className="mt-3 grid grid-cols-1 gap-x-6 gap-y-2.5 sm:grid-cols-2">
                   {group.skills.map(skill => (
                     <li key={skill} className="flex min-w-0 items-start gap-2.5 text-[14px] leading-relaxed">
-                      <span aria-hidden="true" className="mt-[8px] size-1.5 shrink-0 rounded-full bg-muted-foreground/60" />
+                      <CoreSkillMark skill={skill} />
                       <span>{skill}</span>
                     </li>
                   ))}
