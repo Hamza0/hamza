@@ -44,7 +44,7 @@ export const DockContactButton = forwardRef<HTMLButtonElement, ComponentPropsWit
 export function ServiceContactActions() {
   const { available, openContact } = useContact();
   return (
-    <div className="mt-4 space-y-2">
+    <div className="mt-4">
       {available ? (
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <Button type="button" className="h-11 rounded-full px-5" onClick={event => openContact("section", event.currentTarget, "general")}>Get in touch</Button>
@@ -53,7 +53,6 @@ export function ServiceContactActions() {
       ) : (
         <Button asChild className="h-11 rounded-full px-5"><a href="https://www.linkedin.com/in/mianhamza">Message me on LinkedIn</a></Button>
       )}
-      <p className="text-[13px] leading-relaxed text-muted-foreground">Website down, missing enquiries or checkout not working? Let me know if it’s urgent.</p>
     </div>
   );
 }

@@ -22,10 +22,10 @@ export const metadata: Metadata = {
 };
 
 const SECTION_TITLE = "text-2xl font-semibold leading-tight tracking-[-0.03em] sm:text-3xl";
-const SERVICE_SUMMARIES: Record<(typeof services)[number]["slug"], string> = {
-  "website-repair-toronto": "Broken pages, forms, checkout and website errors.",
-  "wordpress-development-toronto-mississauga": "WordPress, WooCommerce, Elementor and ongoing support.",
-  "existing-web-application-development-support": "Fix, finish or improve an existing web application.",
+const SERVICE_PREVIEWS: Record<(typeof services)[number]["slug"], { title: string; summary: string }> = {
+  "website-repair-toronto": { title: "Website repair", summary: "Broken pages, forms and checkout." },
+  "wordpress-development-toronto-mississauga": { title: "WordPress development", summary: "Redesigns, WooCommerce and ongoing care." },
+  "existing-web-application-development-support": { title: "Web app support", summary: "Fix bugs, finish features and connect your tools." },
 };
 
 const BLUR_FADE_DELAY = 0.04;
@@ -167,15 +167,15 @@ export default async function Page() {
 
       <section aria-labelledby="services-title" id="services">
         <h2 id="services-title" className={SECTION_TITLE}>Work with me</h2>
-        <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-muted-foreground">Need to fix or improve your website or app? I help businesses in Toronto, Mississauga and remotely.</p>
+        <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-muted-foreground">Based in the Greater Toronto Area (GTA). Available remotely.</p>
         <ServiceContactActions />
         <ul className="service-list portfolio-project-featured mt-4 overflow-hidden rounded-[20px] border border-border/50">
           {services.map(service => (
             <li key={service.slug}>
               <Link href={servicePath(service)} className="service-row flex min-h-[64px] items-center gap-3 px-4 py-3.5 sm:px-5">
                 <div className="min-w-0 flex-1">
-                  <h3 className="service-row-title text-[16px] font-semibold leading-snug tracking-tight">{service.title}</h3>
-                  <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">{SERVICE_SUMMARIES[service.slug]}</p>
+                  <h3 className="service-row-title text-[16px] font-semibold leading-snug tracking-tight">{SERVICE_PREVIEWS[service.slug].title}</h3>
+                  <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">{SERVICE_PREVIEWS[service.slug].summary}</p>
                 </div>
                 <ArrowUpRight className="service-row-arrow size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
               </Link>
