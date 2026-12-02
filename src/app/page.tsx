@@ -48,6 +48,10 @@ export default async function Page() {
   // New publication dates do not displace these useful starting points.
   const featuredSlugs = [
     "website-redesign-turn-visitors-into-customers",
+    "chatgpt-search-small-business-visibility",
+    "website-enquiries-impact-on-small-business-sales",
+    "chatgpt-for-small-business-owners",
+    "small-business-missed-enquiries-and-follow-ups",
     "fix-existing-website-without-rebuild",
     "fix-existing-lovable-app",
     "google-business-profile-address-change-help",

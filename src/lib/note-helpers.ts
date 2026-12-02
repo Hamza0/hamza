@@ -8,6 +8,26 @@ export type ErrorExample = {
 export type NoteStarter = { label: string; message: string };
 
 const starters: Record<string, readonly NoteStarter[]> = {
+  "chatgpt-search-small-business-visibility": [
+    { label: "Improve ChatGPT visibility", message: "I would like my business to be easier to find through ChatGPT and AI search." },
+    { label: "Improve Google visibility", message: "I would like help improving the visibility of my business on Google." },
+    { label: "Review my website", message: "I would like to understand what information my website is missing." },
+  ],
+  "website-enquiries-impact-on-small-business-sales": [
+    { label: "Get more enquiries", message: "I want my website to help generate more genuine customer enquiries." },
+    { label: "Improve bookings or sales", message: "I want to make it easier for customers to book or buy from my website." },
+    { label: "Understand website results", message: "I would like to understand how well my website is helping my business." },
+  ],
+  "chatgpt-for-small-business-owners": [
+    { label: "Use ChatGPT for my business", message: "I would like help understanding how to use ChatGPT for everyday business tasks." },
+    { label: "Save time on admin", message: "I want to reduce time spent on repetitive customer messages and administrative work." },
+    { label: "Improve my business tools", message: "I would like my website and business tools to work better together." },
+  ],
+  "small-business-missed-enquiries-and-follow-ups": [
+    { label: "Improve enquiry forms", message: "I need a better way to receive and manage website enquiries." },
+    { label: "Improve appointment bookings", message: "I want to make booking appointments easier for my customers." },
+    { label: "Simplify customer follow-ups", message: "I want a better way to keep track of enquiries and follow-ups." },
+  ],
   "website-redesign-turn-visitors-into-customers": [
     { label: "Refresh my website", message: "I would like to give my existing website a fresh look and make it easier for customers to use." },
     { label: "Get more enquiries", message: "I would like my website to bring in more enquiries, calls or bookings." },

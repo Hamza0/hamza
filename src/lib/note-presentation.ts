@@ -14,6 +14,10 @@ const topics = {
 } satisfies Record<string, NoteTopic>;
 
 const noteTopics: Record<string, keyof typeof topics> = {
+  "chatgpt-search-small-business-visibility": "search",
+  "website-enquiries-impact-on-small-business-sales": "web",
+  "chatgpt-for-small-business-owners": "systems",
+  "small-business-missed-enquiries-and-follow-ups": "systems",
   "website-redesign-turn-visitors-into-customers": "web",
   "shopify-discount-code-not-working": "systems",
   "elementor-editor-not-loading": "web",
@@ -77,6 +81,10 @@ const noteTopics: Record<string, keyof typeof topics> = {
 };
 
 const noteCallsToAction: Record<string, Pick<NoteTopic, "ctaTitle" | "ctaDescription">> = {
+  "chatgpt-search-small-business-visibility": { ctaTitle: "Let’s make your business easier to find", ctaDescription: "Share your website and the services you offer. I can help you understand what could improve your visibility." },
+  "website-enquiries-impact-on-small-business-sales": { ctaTitle: "Let’s look at how your website supports your sales", ctaDescription: "Tell me how customers usually contact you and what you would like your website to do better." },
+  "chatgpt-for-small-business-owners": { ctaTitle: "Could AI make your workday a little easier?", ctaDescription: "Tell me which tasks take up your time. We can look for practical ways to simplify them." },
+  "small-business-missed-enquiries-and-follow-ups": { ctaTitle: "Make it easier to keep up with your customers", ctaDescription: "Share how enquiries and bookings reach you today. We can find a way to make that process easier." },
   "website-redesign-turn-visitors-into-customers": { ctaTitle: "Let’s make your website work better for your business", ctaDescription: "Share your website and what you would like to improve. We can take it from there." },
   "shopify-discount-code-not-working": { ctaTitle: "Is your promotion not working?", ctaDescription: "Tell me which discount is affected and what customers see at checkout." },
   "elementor-editor-not-loading": { ctaTitle: "Having trouble editing your website?", ctaDescription: "Share the page and what you see when you try to edit it." },
