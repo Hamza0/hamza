@@ -26,9 +26,10 @@ export const metadata: Metadata = {
 
 const SECTION_TITLE = "text-2xl font-semibold leading-tight tracking-[-0.03em] sm:text-3xl";
 const SERVICE_PREVIEWS: Record<(typeof services)[number]["slug"], { title: string; summary: string }> = {
+  "website-design-mississauga": { title: "Website design and redesign", summary: "New websites, better design and more enquiries." },
   "website-repair-toronto": { title: "Website repair", summary: "Broken pages, forms and checkout." },
-  "wordpress-development-toronto-mississauga": { title: "WordPress development", summary: "Redesigns, WooCommerce and ongoing care." },
-  "existing-web-application-development-support": { title: "Web app support", summary: "Fix bugs, finish features and connect your tools." },
+  "wordpress-development-toronto-mississauga": { title: "WordPress development", summary: "Custom features, WooCommerce and ongoing care." },
+  "existing-web-application-development-support": { title: "Web app development", summary: "New applications, fixes and integrations." },
 };
 
 const BLUR_FADE_DELAY = 0.04;
