@@ -1,19 +1,23 @@
 import Image from "next/image";
 
-// Genuine vector brand marks sourced from Simple Icons (CC0-1.0), except
-// OpenAI, which uses the existing portfolio SVG. Trademarks belong to their owners.
-type Tech = "react" | "nextdotjs" | "typescript" | "javascript" | "postgresql" | "wordpress" | "shopify" | "woocommerce" | "elementor" | "supabase" | "cloudflare" | "google" | "openai";
+// Locally hosted vector marks from Devicon, SVG Logos and Simple Icons.
+// GitHub, Next.js and OpenAI retain their monochrome identity. See docs/tech-icons.md.
+type Tech = "react" | "nextdotjs" | "typescript" | "javascript" | "postgresql" | "wordpress" | "shopify" | "woocommerce" | "elementor" | "supabase" | "cloudflare" | "google" | "openai" | "docker" | "git" | "github" | "lovable";
 
 const coreMarks: Record<string, readonly Tech[] | undefined> = {
   "TypeScript / JavaScript": ["typescript", "javascript"],
   "React / Next.js": ["react", "nextdotjs"],
   "SQL / PostgreSQL": ["postgresql"],
+  "Git / GitHub": ["git", "github"],
+  "Docker": ["docker"],
 };
 
 // Only explicit, relevant technologies. General business notes stay text-only.
 const noteMarks: Record<string, Tech | undefined> = {
   "chatgpt-search-small-business-visibility": "openai",
   "chatgpt-for-small-business-owners": "openai",
+  "fix-existing-lovable-app": "lovable",
+  "lovable-custom-domain-not-working": "lovable",
   "shopify-discount-code-not-working": "shopify",
   "shopify-checkout-payment-not-working": "shopify",
   "elementor-editor-not-loading": "elementor",
@@ -34,7 +38,8 @@ const noteMarks: Record<string, Tech | undefined> = {
 };
 
 function Mark({ name, size = 16 }: { name: Tech; size?: number }) {
-  return <Image src={`/tech/${name}.svg`} alt="" aria-hidden="true" width={size} height={size} unoptimized className="shrink-0 object-contain opacity-80 dark:invert" />;
+  const monochrome = name === "github" || name === "nextdotjs" || name === "openai";
+  return <Image src={`/tech/${name}.svg`} alt="" aria-hidden="true" width={size} height={size} unoptimized className={`shrink-0 object-contain ${monochrome ? "dark:invert" : ""}`} />;
 }
 
 export function CoreSkillMark({ skill }: { skill: string }) {

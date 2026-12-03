@@ -25,6 +25,7 @@ export const DATA = {
       title: "Core Software Development",
       skills: [
         "TypeScript / JavaScript", "React / Next.js", "SQL / PostgreSQL",
+        "Git / GitHub", "Docker",
         "APIs and Integrations", "Database Performance",
         "Authentication and Authorization", "Application Troubleshooting", "Data Processing and Reporting",
       ],
@@ -46,7 +47,7 @@ export const DATA = {
     },
     {
       title: "Platforms and Tools",
-      skills: ["Supabase", "Vercel", "Git", "AWS", "Docker", "MySQL", "Salesforce", "HubSpot"],
+      skills: ["Supabase", "Vercel", "AWS", "MySQL", "Salesforce", "HubSpot"],
     },
     {
       title: "Additional Experience",
