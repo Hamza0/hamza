@@ -13,6 +13,7 @@ import { servicePath, services } from "@/data/services";
 import { DATA } from "@/data/resume";
 import { getBlogPosts } from "@/data/blog";
 import { PROFILE, SITE_UPDATED_AT } from "@/lib/site";
+import { SOCIAL_PREVIEW } from "@/lib/social-metadata";
 import { PERSON_ID, WEBSITE_ID, serializeJsonLd } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -84,7 +85,7 @@ export default async function Page() {
               {
                 "@type": "ProfilePage",
                 "@id": `${DATA.url}/#profile`,
-                name: `${DATA.name} | ${DATA.professionalLabel}`,
+                name: SOCIAL_PREVIEW.title,
                 url: DATA.url,
                 description: PROFILE.description,
                 dateModified: SITE_UPDATED_AT,
@@ -138,9 +139,9 @@ export default async function Page() {
             <div className="contents sm:flex sm:flex-col min-w-0 flex-1 sm:space-y-1.5">
               <BlurFade {...HERO_REVEAL_PROPS} delay={0.02}
                 className={`${HERO_REVEAL_PROPS.className} col-start-1 row-start-1 min-w-0`}>
-                <p className="mb-2 text-base font-medium text-muted-foreground sm:text-xl">Hi, I&apos;m {DATA.name} 👋</p>
-                <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none">
-                  {DATA.professionalLabel}
+                <h1>
+                  <span className="mb-2 block text-base font-medium text-muted-foreground sm:text-xl">Hi, I&apos;m {DATA.name} <span aria-hidden="true">👋</span></span>
+                  <span className="block text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none">{DATA.professionalLabel}</span>
                 </h1>
               </BlurFade>
               <BlurFade {...HERO_REVEAL_PROPS} delay={0.03}
@@ -238,6 +239,7 @@ export default async function Page() {
           </Markdown>
           <nav aria-label="Professional profiles" className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[14px] font-medium">
             <Link href={DATA.contact.social.LinkedIn.url} rel="me" className="portfolio-project-link inline-flex items-center gap-1.5 rounded-sm underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring">LinkedIn <ArrowUpRight aria-hidden="true" className="size-3.5" /></Link>
+            <Link href={DATA.contact.social.GitHub.url} rel="me" className="portfolio-project-link inline-flex items-center gap-1.5 rounded-sm underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring">GitHub <ArrowUpRight aria-hidden="true" className="size-3.5" /></Link>
             <Link href="https://www.codedsquare.com/" className="portfolio-project-link inline-flex items-center gap-1.5 rounded-sm underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring">Coded Square <ArrowUpRight aria-hidden="true" className="size-3.5" /></Link>
           </nav>
         </BlurFade>

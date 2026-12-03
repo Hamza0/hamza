@@ -13,6 +13,7 @@ function load(file) {
 const { isPublished, isIndexable, modificationDate } = load('publication');
 const { serializeJsonLd, pageMetadata, articleJsonLd, PERSON_ID } = load('seo');
 const { SOCIAL_PREVIEW } = load('social-metadata');
+const { SITE_UPDATED_AT, PROFILE } = load('site');
 const publication = { publishedAt: '2026-05-02' };
 
 test('public listings exclude drafts, private, unpublished, noindex and future content', () => {
@@ -59,6 +60,19 @@ test('each page owns its canonical and social metadata, including noindex overri
   const hidden = pageMetadata({ title: 'Unlisted', description: 'Unlisted', path: '/blog/unlisted', noindex: true });
   assert.equal(hidden.robots.index, false);
   assert.equal(hidden.robots.googleBot.index, false);
-  assert.equal(SOCIAL_PREVIEW.title, 'Hamza Shakeel | Software Developer in Toronto');
+  assert.equal(SOCIAL_PREVIEW.title, "Hamza Shakeel | Software Developer & Founder of Coded Square");
   assert.ok(SOCIAL_PREVIEW.description.includes('Greater Toronto Area'));
+});
+
+test('homepage name, role and verified profile links reinforce the same identity', () => {
+  const home = fs.readFileSync(path.resolve(__dirname, '../src/app/page.tsx'), 'utf8');
+  const heading = home.match(/<h1>([\s\S]*?)<\/h1>/)?.[1];
+  assert.ok(heading?.includes('{DATA.name}'));
+  assert.ok(heading?.includes('{DATA.professionalLabel}'));
+  assert.ok(SOCIAL_PREVIEW.title.startsWith(PROFILE.name + ' | '));
+  assert.ok(SOCIAL_PREVIEW.description.includes(PROFILE.name));
+  assert.ok(home.includes('href={DATA.contact.social.GitHub.url} rel="me"'));
+  assert.ok(home.includes('sameAs: [DATA.contact.social.LinkedIn.url, DATA.contact.social.GitHub.url]'));
+  assert.ok(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(SITE_UPDATED_AT));
+  assert.ok(Number.isFinite(Date.parse(SITE_UPDATED_AT)));
 });

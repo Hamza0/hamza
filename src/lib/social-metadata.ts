@@ -1,7 +1,7 @@
 export const SOCIAL_PREVIEW = {
-  title: "Hamza Shakeel | Software Developer in Toronto",
+  title: "Hamza Shakeel | Software Developer & Founder of Coded Square",
   description:
-    "Software developer in the Greater Toronto Area with 7+ years building web applications, connecting systems and improving websites, including WordPress.",
+    "Hamza Shakeel is a software developer and founder of Coded Square in the Greater Toronto Area, Canada. Explore his work, experience, projects and practical notes.",
   image: {
     url: "/images/og/hamza-shakeel.jpg",
     type: "image/jpeg",
