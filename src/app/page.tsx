@@ -29,6 +29,7 @@ const SERVICE_PREVIEWS: Record<(typeof services)[number]["slug"], { title: strin
   "website-design-mississauga": { title: "Website design and redesign", summary: "New websites, better design and more enquiries." },
   "website-repair-toronto": { title: "Website repair", summary: "Broken pages, forms and checkout." },
   "wordpress-development-toronto-mississauga": { title: "WordPress development", summary: "Custom features, WooCommerce and ongoing care." },
+  "vibe-coding-support": { title: "AI-built website and app support", summary: "Code reviews, fixes, help launching and ongoing care." },
   "website-maintenance": { title: "Website maintenance", summary: "Regular updates, backups and checks on forms and bookings." },
   "woocommerce-development-mississauga": { title: "WooCommerce development", summary: "Products, pickup, shipping and store integrations." },
   "existing-web-application-development-support": { title: "Web app development", summary: "New applications, fixes and integrations." },
@@ -119,7 +120,7 @@ export default async function Page() {
                 },
                 alumniOf: { "@type": "CollegeOrUniversity", name: DATA.education[0].school, url: DATA.education[0].href },
                 hasCredential: { "@type": "EducationalOccupationalCredential", name: DATA.education[0].degree, credentialCategory: "Bachelor of Computer Science" },
-                knowsAbout: [...DATA.skillGroups[0].skills, "Production Support", "WooCommerce Integrations", "Cloud Deployment", "Technical Project Delivery"],
+                knowsAbout: [...DATA.skillGroups[0].skills, "AI-built application support", "Full-stack development", "Website maintenance", "SaaS development", "Technical consulting", "Production Support", "WooCommerce Integrations", "Cloud Deployment", "Technical Project Delivery"],
                 image: new URL(DATA.avatarUrl, DATA.url).toString(),
                 sameAs: [DATA.contact.social.LinkedIn.url, DATA.contact.social.GitHub.url],
                 worksFor: { "@id": "https://www.codedsquare.com/#organization" },
@@ -174,7 +175,7 @@ export default async function Page() {
 
       <section aria-labelledby="services-title" id="services">
         <h2 id="services-title" className={SECTION_TITLE}>Work with me</h2>
-        <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-muted-foreground">7+ years in development. Available across the GTA and remotely.</p>
+        <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-muted-foreground">7+ years in development. Hire me for a specific fix, a new project or ongoing support across the GTA and remotely.</p>
         <ServiceContactActions />
         <ul className="service-list portfolio-project-featured mt-4 overflow-hidden rounded-[20px] border border-border/50">
           {services.map(service => (

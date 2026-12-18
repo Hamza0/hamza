@@ -14,6 +14,12 @@ const coreMarks: Record<string, readonly Tech[] | undefined> = {
 
 // Only explicit, relevant technologies. General business notes stay text-only.
 const noteMarks: Record<string, Tech | undefined> = {
+  "switch-wordpress-developers": "wordpress",
+  "business-email-not-receiving": "google",
+  "shopify-local-delivery-missing": "shopify",
+  "wordpress-stuck-in-maintenance-mode": "wordpress",
+  "website-disappeared-from-google": "google",
+  "lovable-website-not-on-google": "lovable",
   "website-maintenance-cost-canada": "wordpress",
   "woocommerce-local-pickup-missing": "woocommerce",
   "woocommerce-variation-out-of-stock": "woocommerce",

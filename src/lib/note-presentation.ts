@@ -14,6 +14,16 @@ const topics = {
 } satisfies Record<string, NoteTopic>;
 
 const noteTopics: Record<string, keyof typeof topics> = {
+  "freelance-web-developer-or-agency": "web",
+  "switch-wordpress-developers": "web",
+  "finish-ai-app-cost": "systems",
+  "business-email-not-receiving": "web",
+  "shopify-local-delivery-missing": "systems",
+  "wordpress-stuck-in-maintenance-mode": "web",
+  "online-booking-deposits-reminders": "systems",
+  "developer-take-over-replit-app": "systems",
+  "website-disappeared-from-google": "search",
+  "lovable-website-not-on-google": "search",
   "small-business-website-cost-mississauga": "web",
   "website-maintenance-cost-canada": "web",
   "woocommerce-local-pickup-missing": "systems",
@@ -91,6 +101,16 @@ const noteTopics: Record<string, keyof typeof topics> = {
 };
 
 const noteCallsToAction: Record<string, Pick<NoteTopic, "ctaTitle" | "ctaDescription">> = {
+  "freelance-web-developer-or-agency": { ctaTitle: "Freelancer or agency?", ctaDescription: "Tell me what you have ready and who you’d like to work with." },
+  "switch-wordpress-developers": { ctaTitle: "Looking for someone to take over?", ctaDescription: "What would you like to keep about your current site?" },
+  "finish-ai-app-cost": { ctaTitle: "What would you like to put a price on?", ctaDescription: "Describe one job your app should handle from start to finish." },
+  "business-email-not-receiving": { ctaTitle: "Is your inbox still quiet?", ctaDescription: "Tell me whether the problem affects one address or your whole team." },
+  "shopify-local-delivery-missing": { ctaTitle: "Can shoppers choose local delivery?", ctaDescription: "Share a product link and the delivery area you meant to cover." },
+  "wordpress-stuck-in-maintenance-mode": { ctaTitle: "Still seeing the maintenance sign?", ctaDescription: "Tell me when it appeared and what was being updated." },
+  "online-booking-deposits-reminders": { ctaTitle: "Want to spend less time chasing bookings?", ctaDescription: "Tell me how you handle a change of date or a missed deposit." },
+  "developer-take-over-replit-app": { ctaTitle: "Who will look after your app?", ctaDescription: "Tell me how you put a change live today and what you’d like me to handle." },
+  "website-disappeared-from-google": { ctaTitle: "Did calls from Google drop off?", ctaDescription: "Which page did people use to find you? A public link helps." },
+  "lovable-website-not-on-google": { ctaTitle: "Is your Lovable page hard to find?", ctaDescription: "Send the public page and tell me what you expected to find on Google." },
   "small-business-website-cost-mississauga": { ctaTitle: "Planning a website in Mississauga?", ctaDescription: "Tell me what customers need to do and what content you already have." },
   "website-maintenance-cost-canada": { ctaTitle: "What should your monthly plan include?", ctaDescription: "Tell me what changes regularly and what you’d like someone to check." },
   "woocommerce-local-pickup-missing": { ctaTitle: "Missing a pickup option?", ctaDescription: "Which products should a customer be able to collect together?" },
@@ -98,9 +118,9 @@ const noteCallsToAction: Record<string, Pick<NoteTopic, "ctaTitle" | "ctaDescrip
   "wordpress-critical-error-editing-page": { ctaTitle: "Stuck editing a WordPress page?", ctaDescription: "Tell me whether the error happens on opening, saving or previewing." },
   "shopify-traffic-no-sales": { ctaTitle: "Where do shoppers stop?", ctaDescription: "Share a product link and the step where you see the biggest drop." },
   "mobile-website-form-not-working": { ctaTitle: "Can customers finish the form on a phone?", ctaDescription: "Tell me which phone you tried and the last button that worked." },
-  "customer-portal-or-existing-software": { ctaTitle: "Would a portal help?", ctaDescription: "Describe one request your team handles manually today." },
+  "customer-portal-or-existing-software": { ctaTitle: "Would a portal help?", ctaDescription: "What do you have to copy from one tool to another?" },
   "website-redesign-redirect-map": { ctaTitle: "Planning to change page addresses?", ctaDescription: "Share a few public links that need to keep working." },
-  "ga4-more-leads-than-enquiries": { ctaTitle: "Do the enquiry counts disagree?", ctaDescription: "Share the counts and date range only. Leave personal details out." },
+  "ga4-more-leads-than-enquiries": { ctaTitle: "Seeing more leads than messages?", ctaDescription: "Share the counts and date range only. Leave personal details out." },
   "chatgpt-search-small-business-visibility": { ctaTitle: "Let’s make your business easier to find", ctaDescription: "Share your website and the services you offer. I can help you understand what could improve your visibility." },
   "website-enquiries-impact-on-small-business-sales": { ctaTitle: "Let’s look at how your website supports your sales", ctaDescription: "Tell me how customers usually contact you and what you would like your website to do better." },
   "chatgpt-for-small-business-owners": { ctaTitle: "Could AI make your workday a little easier?", ctaDescription: "Tell me which tasks take up your time. We can look for practical ways to simplify them." },

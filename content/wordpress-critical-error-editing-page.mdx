@@ -1,30 +1,35 @@
 ---
-title: "WordPress Critical Error When Editing Just One Page"
+title: "WordPress Shows a Critical Error When I Edit One Page"
 publishedAt: "2026-12-17"
+updatedAt: "2026-12-18"
 dateLabel: "Dec 17, 2026"
-summary: "If visitors can still see your WordPress site, isolate an editor crash, a failed save or a broken preview before rolling back the whole website."
+summary: "Keep the public page working while you check what happens when you open, save or preview it. Learn what to tell a WordPress developer."
 ---
 
-When WordPress reports a critical error on one editing screen but the public page still works, leave the published page in place. The editor can load tools and page data that a visitor never uses. Restoring the whole website could undo good work without fixing the cause.
+If your customers can still open the page, I’d leave it online. A WordPress error while you edit one page doesn’t mean you need to replace the whole site.
 
-First, copy any unsaved text into a private document. Open the public page in a signed-out window. If visitors also see the error, start with [a public WordPress outage](/blog/wordpress-critical-error-help).
+Copy any words you haven’t saved into a private document. Then open the page in a browser where you’re signed out. If your customers see the same error, use my [checks for a WordPress site that’s down](/blog/wordpress-critical-error-help).
 
-## Which click caused the error?
+## When do you see the error?
 
-**Opening Edit.** Try opening a second page built with the same template, then a blank draft. Don’t publish either. If the other page works, note anything unusual about the failing page, such as an embedded calendar, a large gallery or a block supplied by a plugin.
+**As soon as you click Edit.** Open another page that looks like it. Does that work? Think about what’s different. Your contact page might have a booking calendar that the other pages don’t use.
 
-**Saving a change.** Before pressing Update again, check the public page and the last saved revision in a separate tab if you can. The new text might already be there. A later task, such as notifying another system, can fail after the page was saved. Repeating the action may repeat that task.
+**When you save.** Before you click Update again, look at the public page in a new tab. Did your change go through? WordPress might have saved it before something else failed. For example, another tool might have tried to send out a notice.
 
-**Opening Preview.** Compare a public view with the preview. A logged-in preview can include draft content and controls that ordinary visitors don’t receive. Keep preview links private. If the symptom is a spinning Elementor panel, try the [Elementor loading checks](/blog/elementor-editor-not-loading).
+**When you click Preview.** A preview can show draft text and editing tools that your customers never see. Keep that link private. If the editor just keeps spinning, try these [Elementor checks](/blog/elementor-editor-not-loading).
 
-## A useful five-minute handover
+## What should I tell the person fixing it?
 
-Here’s the level of detail I’d want before looking at the hosting error log.
+A short note like this would help me.
 
-> At 9:15 a.m. Toronto time, Edit opened on the Services page. Updating one sentence produced a critical error. The sentence appeared on the public page. A new draft saved normally.
+> At 9:15 this morning in Toronto, I changed one line on the Services page. WordPress showed an error when I clicked Update. The new line is there. I can still edit the About page.
 
-That example narrows the investigation to one action at a known time. Your host can check for a matching error. The administrator may also have received a [WordPress Recovery Mode email](https://wordpress.org/documentation/article/recovery-mode/). Treat its access link like a password.
+Now I know when to look in the site’s error records. I also know which page to try on a private copy.
 
-If a promotion is due today, avoid deleting the affected block or disabling every plugin on the live site. I’d reproduce the problem on a separate copy, narrow down the failing component, then check that the editor can save, reopen and update the page a second time.
+WordPress may send the site owner a [recovery email](https://wordpress.org/documentation/article/recovery-mode/). Keep the sign-in link to yourself.
 
-For [help repairing the WordPress editor](/services/wordpress-development-toronto-mississauga), tell me which click failed and whether the change reached the public page. Keep logs and login details out of the form.
+## Do I need to undo the last update?
+
+I’d first test the part that failed. Putting an old copy of the whole site back could wipe out new orders or edits.
+
+If you need [help editing a WordPress page](/services/wordpress-development-toronto-mississauga), tell me which button you pressed and whether the change showed up. You don’t need to know what the error means.

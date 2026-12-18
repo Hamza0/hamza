@@ -80,6 +80,23 @@ export function Analytics({ production, paths }: { production: boolean; paths: s
   useEffect(() => {
     if (!eligible || !ready || !window.portfolioAnalytics?.enabled) return;
     recordPage(pathname, document.referrer);
+    if (pageType(pathname) !== "note" || !window.portfolioAnalytics.paths.includes(pathname)) return;
+
+    // A view alone says little. Count visible time and progress once per note visit.
+    let seconds = 0;
+    let halfway = false;
+    const timer = window.setInterval(() => {
+      if (document.hidden || window.location.pathname !== pathname) return;
+      const article = document.querySelector(".note-prose")?.getBoundingClientRect();
+      if (!article || article.height <= 0) return;
+      if (article.top + article.height / 2 <= window.innerHeight) halfway = true;
+      if (article.top < window.innerHeight && article.bottom > 0) seconds++;
+      if (seconds >= 30 && halfway) {
+        window.clearInterval(timer);
+        trackEvent("note_engaged");
+      }
+    }, 1000);
+    return () => window.clearInterval(timer);
   }, [pathname, eligible, ready]);
 
   return <>

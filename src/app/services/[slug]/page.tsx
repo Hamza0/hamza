@@ -32,7 +32,7 @@ export default async function ServicePage({ params }: PageProps) {
     <main className="note-theme space-y-8 pb-12">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd({
         "@context": "https://schema.org", "@type": "Service", "@id": url + "#service",
-        url, name: service.title, description: service.description, provider: AUTHOR,
+        url, name: service.slug === "vibe-coding-support" ? service.heading : service.title, description: service.description, provider: AUTHOR,
         areaServed: service.areas.map(name => ({ "@type": "Place", name: name + ", Ontario, Canada" })),
       }) }} />
       <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: service.title, path }]} />

@@ -12,11 +12,12 @@ For manual operation only, disable automation first. Before first use, run `node
 
 ## GA4
 
-One Google tag, explicit page views and Enhanced Measurement off. Keep automatic history, outbound and form measurement off to avoid double counts and disclosure of user input. Allow only published paths, fixed labels and selected referring hosts. A missing referrer, a stripped campaign parameter or a blocked tag limits attribution. No user or submission IDs, free text, arbitrary URLs, ad signals or internal campaign tags. The GA4 event dimensions are page_type, service_name, cta_location, contact_method and enquiry_category. Use the built-in page path for notes and projects.
+One Google tag, explicit page views and Enhanced Measurement off. Keep automatic history, outbound and form measurement off to avoid double counts and disclosure of user input. Allow only published paths, fixed labels and selected referring hosts. A missing referrer, a stripped campaign parameter or a blocked tag limits attribution. No user or submission IDs, free text, arbitrary URLs, ad signals or internal campaign tags. The GA4 event dimensions are page_type, service_name, cta_location, contact_method enquiry_category, article_slug, content_topic and service_category. Use the built-in page path to distinguish a submission on a note from one on its immediate linked service. The service carries the article slug and topic for that in-app transition only. No persistent marketing attribution is stored.
 
 | Action | Event |
 | --- | --- |
 | Direct visit or changed public pathname | page_view |
+| Thirty visible seconds with note text on screen and the halfway point reached | note_engaged |
 | Service or case study opens | service_view or project_view |
 | Service navigation from a note or other page | note_to_service_click or cta_click |
 | Jump to an enquiry on a note or service | note_to_contact_click or service_cta_click |
@@ -30,3 +31,9 @@ The lead is a confirmed submission. Verify delivery, sales qualification and pro
 ## Release checks
 
 Check the first load, a Markdown link to a service, a contact jump, browser back and forward, and a device-width change. Expect one page_view per path transition and none for just a hash. Use a local intercepted request for both rejected and accepted form responses. Never send test messages to the live email provider or count simulated leads as production enquiries.
+
+## How to use the events
+
+Use acquisition and page_view to choose which customer need to address. Compare note_engaged with article views before changing an opening or a worked example. Check note_to_service_click, cta_click and service_view for gaps between intent and arrival. Contact events show where to simplify the handoff. Check contact_submit_error before spending time on more traffic. Reconcile generate_lead with delivery and qualification privately. Use project_view, external_project_click and social_click to see where visitors seek proof. None of these checks requires reading a visitor’s message.
+
+GA4 content_group describes the current page. Use page_type for all services or all notes, and service_category for problem areas. Shopify requests use the repair service. They keep the Shopify category when they arrive from a Shopify note. The public page slug in service_name identifies the destination. A technical note can remain useful without a direct sales outcome.

@@ -11,13 +11,13 @@ export const DATA = {
   professionalLabel: PROFILE.role,
   heroHeadline: "Websites · Web apps · Technical support",
   heroDescription:
-    "I’m an independent developer in Mississauga and founder of Coded Square. I build business websites, fix checkout and booking problems, and handle ongoing maintenance.",
+    "I’m an independent full-stack developer in Mississauga and founder of Coded Square. I build and maintain business websites, fix online stores and help founders finish AI-built apps.",
   projectsTitle: "Selected Work",
   projectsIntro:
     "Websites and software I’ve built and improved.",
 
   summary:
-    "I’m Hamza Shakeel, a software developer based in Mississauga and the founder of [Coded Square](https://www.codedsquare.com/). I build web apps, connect business systems and fix the problems that interrupt your team’s work.\n\nI have 7+ years of experience across healthcare, cybersecurity and agency projects. I work on the screens people use, the data behind them and the connections between tools. That includes APIs, databases, reports and support after launch.\n\nI care about software that is clear to use and straightforward to maintain.",
+    "I’m Hamza Shakeel, a software developer based in Mississauga and the founder of [Coded Square](https://www.codedsquare.com/). I build web apps, connect business systems and fix the problems that interrupt your team’s work.\n\nI have 7+ years of experience across healthcare, cybersecurity and agency projects. I work on the screens people use, the data behind them and the connections between tools. That includes APIs, databases, reports and support after launch.\n\nI also offer technical consulting and ongoing support for WordPress sites, Shopify stores, subscription software (SaaS) and apps built with AI.",
   avatarUrl: "/hamza-portrait.webp",
 
   skillGroups: [

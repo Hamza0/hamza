@@ -1,34 +1,35 @@
 ---
-title: "Why Does GA4 Show More Leads Than My Inbox?"
+title: "Why Does Google Analytics Show More Leads Than My Inbox?"
 publishedAt: "2026-12-17"
+updatedAt: "2026-12-18"
 dateLabel: "Dec 17, 2026"
-summary: "Find duplicate Google Analytics leads by comparing accepted forms, failed attempts and thank-you page visits with what reached your business."
+summary: "Compare three counts for one day. Find out if your site counts a click twice, records failed forms or accepts messages that never reach your team."
 ---
 
-Find out what your website calls a lead. If it counts a click on Send, a visitor who corrects two errors and tries again can look like three enquiries. If it counts a thank-you page, a refresh can look like another customer.
+Your website might count a lead as soon as someone taps Send. If they forgot to fill in a box and try again, Google Analytics could show two leads. You might get just one message.
 
-I’d start with the number of requests the website actually accepted. Then compare that number with Analytics and the places your team receives messages.
+I’d start with one day and one form. Pick a day when you know someone got in touch.
 
-## Put three numbers on the same day
+## Can you find three numbers?
 
-Choose a quiet finished day. Use the same time zone everywhere. In each system, count the same form and exclude known staff tests.
+1. Ask how many messages the form took in. Some sites keep a list. If yours doesn’t, ask what your email service can confirm.
+2. In Google Analytics 4, or GA4, find the number of times the site counted a lead. Ask which step counts. [Google’s form guide](https://support.google.com/analytics/answer/12944921?hl=en) can help you find the report.
+3. Count the new requests your team received. Include any that went right into your sales software.
 
-1. In your form system, count distinct accepted requests. Include records in a spam queue separately so you can see their effect.
-2. In Google Analytics, look at the event count for the event used for a lead. Check whether the report instead shows all key events, people or sessions.
-3. In the office, count new requests, including any delivered straight to a CRM. An email conversation can contain several requests, and a confirmation sent to a customer is a separate message.
+Use the same hours and time zone. Leave out replies to old messages.
 
-Suppose the form accepted nine requests, Analytics counted eighteen and the office received nine. I’d check whether both the website and a tag manager report the same success. If the office received only six, I’d also [trace the missing notifications](/blog/wordpress-form-sent-but-no-email). Fixing the report won’t recover those three messages.
+## What would nine messages tell me?
 
-## Ask for a test that should fail
+Say the form took nine requests. Your office got nine, but the report says 18. I’d check whether two tools count the same form.
 
-On a private test setup, have your developer demonstrate an empty required field, a rejected request, a successful request and a refresh after success. Only the accepted enquiry should create a lead. Opening a phone or email app tells you someone was interested. It doesn’t tell you whether they reached you.
+Now say the form took nine and your team got six. I’d [look for the missing messages](/blog/wordpress-form-sent-but-no-email) first. Three people may still be waiting for a reply.
 
-[Google’s lead form reporting guide](https://support.google.com/analytics/answer/12944921?hl=en) is useful for understanding form activity. A developer still needs to establish what success means for your particular form. I prefer a positive response from the system responsible for receiving it. That can confirm acceptance even when inbox delivery is still pending.
+If you see a few more messages than the report shows, some visitors may have blocked tracking.
 
-## Leave personal details out of the report
+## Ask to see a failed test
 
-A public page name, the service requested and a fixed label for the form are usually enough. Keep names, phone numbers, message text and private confirmation links out of Analytics. Compare totals rather than joining customer records to search terms.
+I’d try four things on a private copy of your site. Leave a box blank. Try a message the site turns down. Send one it accepts. Then refresh the thank-you page.
 
-Some visitors block analytics, and two genuine enquiries can come from one person. I’d investigate a repeatable pattern or a sudden change before trying to force equal totals.
+I’d expect one lead in all. Even then, I’d check the inbox. A site can accept a message before the email arrives.
 
-If you need [help checking a form and its reporting](/services/website-maintenance), send me the public page and the three counts for one day. Please keep the messages themselves private.
+Want me to [check how your site counts leads](/services/website-maintenance)? Send me the public page and the three numbers if you have them. Please leave names, email addresses and messages out.
