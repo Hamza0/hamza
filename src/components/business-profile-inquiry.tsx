@@ -103,7 +103,7 @@ export function BusinessProfileInquiry({ available }: { available: boolean }) {
   function markStarted() {
     if (!started.current) {
       started.current = true;
-      trackEvent("contact_open", { location: "business_profile", category: "business_profile" });
+      trackEvent("contact_click", { location: "business_profile", category: "business_profile" });
     }
   }
   function update(field: keyof BusinessProfileValues, value: string) {
@@ -197,7 +197,7 @@ export function BusinessProfileInquiry({ available }: { available: boolean }) {
         setReceiptAccepted(body.confirmation === "accepted");
         setSuccess(true);
         setStatus("");
-        trackEvent("contact_submit_success", { category: "business_profile" });
+        trackEvent("generate_lead", { category: "business_profile" });
       } else {
         if (!wasUncertain && [400, 403, 413, 429].includes(response.status)) {
           attempt.current.uncertain = false;

@@ -55,7 +55,7 @@ export default async function ServicePage({ params }: PageProps) {
           <h2 id="service-work" className="text-xl font-semibold tracking-tight">Relevant work</h2>
           <div className="portfolio-project-featured divide-y divide-border/70 rounded-[20px] px-4 sm:px-5">
             {service.workExamples.map(example => (
-              <div key={example.title} className="space-y-1 py-4">
+              <div data-project="" key={example.title} className="space-y-1 py-4">
                 <Link href={example.href} className="font-semibold underline-offset-4 hover:underline focus-visible:underline">{example.title} <span aria-hidden="true">↗</span></Link>
                 <p className="text-sm leading-relaxed text-muted-foreground">{example.body}</p>
               </div>

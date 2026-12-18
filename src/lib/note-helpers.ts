@@ -8,6 +8,16 @@ export type ErrorExample = {
 export type NoteStarter = { label: string; message: string };
 
 const starters: Record<string, readonly NoteStarter[]> = {
+  "small-business-website-cost-mississauga": [{ label: "Compare scope", message: "I need help working out the scope and cost of a business website." }],
+  "website-maintenance-cost-canada": [{ label: "Discuss a plan", message: "I’d like a maintenance quote for my business website." }],
+  "woocommerce-local-pickup-missing": [{ label: "Pickup missing", message: "Customers cannot select pickup for an eligible basket." }],
+  "woocommerce-variation-out-of-stock": [{ label: "Stock mismatch", message: "The website and our inventory show different quantities for an option." }],
+  "wordpress-critical-error-editing-page": [{ label: "Editing error", message: "Visitors can see my site but I get a critical error when editing a page." }],
+  "shopify-traffic-no-sales": [{ label: "Review my store", message: "I’d like to understand why store visits are not turning into orders." }],
+  "mobile-website-form-not-working": [{ label: "Mobile form issue", message: "My form works on a computer but customers get stuck on mobile." }],
+  "customer-portal-or-existing-software": [{ label: "Compare options", message: "I want to compare a custom portal with the software we have." }],
+  "website-redesign-redirect-map": [{ label: "Review my move", message: "I need help mapping existing pages to a redesigned site." }],
+  "ga4-more-leads-than-enquiries": [{ label: "Check lead tracking", message: "Analytics and our accepted enquiry counts disagree." }],
   "chatgpt-search-small-business-visibility": [
     { label: "Improve ChatGPT visibility", message: "I would like my business to be easier to find through ChatGPT and AI search." },
     { label: "Improve Google visibility", message: "I would like help improving the visibility of my business on Google." },

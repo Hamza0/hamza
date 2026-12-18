@@ -8,7 +8,7 @@ import { getNotePresentation, readingMinutes } from "@/lib/note-presentation";
 import { modificationDate } from "@/lib/publication";
 import { NOTES_UPDATED_AT, SITE_URL } from "@/lib/site";
 
-const title = "Software Development Notes";
+const title = "Website Help & Software Development Notes";
 const description = "Practical notes by Hamza Shakeel on website enquiries, Google search visibility, WordPress, WooCommerce, PostgreSQL and reliable business applications.";
 
 export const metadata = pageMetadata({

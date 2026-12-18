@@ -7,17 +7,17 @@ export const DATA = {
   initials: "HS",
   url: SITE_URL,
   location: PROFILE.location,
-  locationLink: "https://www.google.com/maps/place/Toronto,+ON",
+  locationLink: "https://www.google.com/maps/place/Mississauga,+ON",
   professionalLabel: PROFILE.role,
-  heroHeadline: "Web apps · Systems integration",
+  heroHeadline: "Websites · Web apps · Technical support",
   heroDescription:
-    "I design, build and support software that helps businesses serve their customers, simplify everyday work and grow.",
+    "I’m an independent developer in Mississauga and founder of Coded Square. I build business websites, fix checkout and booking problems, and handle ongoing maintenance.",
   projectsTitle: "Selected Work",
   projectsIntro:
     "Websites and software I’ve built and improved.",
 
   summary:
-    "I’m Hamza Shakeel, a software developer in the Greater Toronto Area and the founder of [Coded Square](https://www.codedsquare.com/). I build web apps, connect business systems and fix the problems that interrupt your team’s work.\n\nI have 7+ years of experience across healthcare, cybersecurity and agency projects. I work on the screens people use, the data behind them and the connections between tools. That includes APIs, databases, reports and support after launch.\n\nI care about software that is clear to use and straightforward to maintain.",
+    "I’m Hamza Shakeel, a software developer based in Mississauga and the founder of [Coded Square](https://www.codedsquare.com/). I build web apps, connect business systems and fix the problems that interrupt your team’s work.\n\nI have 7+ years of experience across healthcare, cybersecurity and agency projects. I work on the screens people use, the data behind them and the connections between tools. That includes APIs, databases, reports and support after launch.\n\nI care about software that is clear to use and straightforward to maintain.",
   avatarUrl: "/hamza-portrait.webp",
 
   skillGroups: [
@@ -142,7 +142,7 @@ export const DATA = {
     },
     {
       company: "Stratomer IT",
-      href: "https://stratomerit.com",
+      href: "https://stratomer.com",
       badges: ["Part-time"],
       location: "Edmonton, AB / Remote",
       title: "Website Developer",
@@ -372,7 +372,7 @@ export const DATA = {
     },
     {
       title: "Stratomer IT – Core Site & SEO Foundation",
-      href: "https://stratomerit.com",
+      href: "https://stratomer.com",
       dates: "2023 – 2025",
       active: true,
       description:
@@ -381,7 +381,7 @@ export const DATA = {
       links: [
         {
           type: "Website",
-          href: "https://stratomerit.com",
+          href: "https://stratomer.com",
           icon: <Icons.globe className="size-3" />,
         },
       ],

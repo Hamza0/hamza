@@ -29,6 +29,7 @@ function formScript(filename, initialStep) {
     'react/jsx-runtime': { jsx: element, jsxs: element, Fragment: Symbol('Fragment') },
     'next/script': Script,
     'next/link': 'Link',
+    'next/image': 'Image',
     'lucide-react': { ArrowLeft: 'ArrowLeft', ArrowRight: 'ArrowRight', Check: 'Check', Plus: 'Plus', X: 'X' },
     '@radix-ui/react-dialog': new Proxy({}, { get: (_target, key) => `Dialog.${String(key)}` }),
     '@/components/ui/button': { Button: 'Button' },

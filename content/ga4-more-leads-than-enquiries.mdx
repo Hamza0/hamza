@@ -1,0 +1,34 @@
+---
+title: "Why Does GA4 Show More Leads Than My Inbox?"
+publishedAt: "2026-12-17"
+dateLabel: "Dec 17, 2026"
+summary: "Find duplicate Google Analytics leads by comparing accepted forms, failed attempts and thank-you page visits with what reached your business."
+---
+
+Find out what your website calls a lead. If it counts a click on Send, a visitor who corrects two errors and tries again can look like three enquiries. If it counts a thank-you page, a refresh can look like another customer.
+
+I’d start with the number of requests the website actually accepted. Then compare that number with Analytics and the places your team receives messages.
+
+## Put three numbers on the same day
+
+Choose a quiet finished day. Use the same time zone everywhere. In each system, count the same form and exclude known staff tests.
+
+1. In your form system, count distinct accepted requests. Include records in a spam queue separately so you can see their effect.
+2. In Google Analytics, look at the event count for the event used for a lead. Check whether the report instead shows all key events, people or sessions.
+3. In the office, count new requests, including any delivered straight to a CRM. An email conversation can contain several requests, and a confirmation sent to a customer is a separate message.
+
+Suppose the form accepted nine requests, Analytics counted eighteen and the office received nine. I’d check whether both the website and a tag manager report the same success. If the office received only six, I’d also [trace the missing notifications](/blog/wordpress-form-sent-but-no-email). Fixing the report won’t recover those three messages.
+
+## Ask for a test that should fail
+
+On a private test setup, have your developer demonstrate an empty required field, a rejected request, a successful request and a refresh after success. Only the accepted enquiry should create a lead. Opening a phone or email app tells you someone was interested. It doesn’t tell you whether they reached you.
+
+[Google’s lead form reporting guide](https://support.google.com/analytics/answer/12944921?hl=en) is useful for understanding form activity. A developer still needs to establish what success means for your particular form. I prefer a positive response from the system responsible for receiving it. That can confirm acceptance even when inbox delivery is still pending.
+
+## Leave personal details out of the report
+
+A public page name, the service requested and a fixed label for the form are usually enough. Keep names, phone numbers, message text and private confirmation links out of Analytics. Compare totals rather than joining customer records to search terms.
+
+Some visitors block analytics, and two genuine enquiries can come from one person. I’d investigate a repeatable pattern or a sudden change before trying to force equal totals.
+
+If you need [help checking a form and its reporting](/services/website-maintenance), send me the public page and the three counts for one day. Please keep the messages themselves private.

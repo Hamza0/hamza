@@ -17,7 +17,7 @@ export function NoteContactCTA({ title, description, context, starters }: { titl
         <Image src="/hamza-portrait.webp" alt="" width={44} height={44} className="size-11 shrink-0 rounded-full border border-border/70 object-cover" />
         <div className="min-w-0">
           <p className="text-sm font-semibold"><Link href="/#about" className="hover:underline underline-offset-4">Hamza Shakeel</Link></p>
-          <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">Software developer · Greater Toronto Area</p>
+          <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">Software developer · Mississauga, Ontario</p>
         </div>
       </div>
       <div className="note-enquiry-inner rounded-2xl border p-4 sm:p-6">

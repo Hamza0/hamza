@@ -11,7 +11,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     {
-      url: SITE_URL,
+      url: SITE_URL + "/",
       // Last substantive update to the portfolio content.
       lastModified: SITE_UPDATED_AT,
       changeFrequency: "monthly",
@@ -45,7 +45,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     {
       url: `${SITE_URL}/privacy`,
       // Last substantive privacy policy update, verified in Git history.
-      lastModified: "2026-11-28",
+      lastModified: "2026-12-17",
       changeFrequency: "yearly",
       priority: 0.2,
     },
@@ -56,7 +56,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...tools.map(tool => ({ url: SITE_URL + toolPath(tool), lastModified: "2026-11-28" })),
     ...services.map(service => ({
       url: SITE_URL + servicePath(service),
-      lastModified: "2026-12-02",
+      lastModified: "2026-12-17",
     })),
     ...posts.map((post) => ({
       url: `${SITE_URL}/blog/${post.slug}`,

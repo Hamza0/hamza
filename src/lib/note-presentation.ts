@@ -14,6 +14,16 @@ const topics = {
 } satisfies Record<string, NoteTopic>;
 
 const noteTopics: Record<string, keyof typeof topics> = {
+  "small-business-website-cost-mississauga": "web",
+  "website-maintenance-cost-canada": "web",
+  "woocommerce-local-pickup-missing": "systems",
+  "woocommerce-variation-out-of-stock": "systems",
+  "wordpress-critical-error-editing-page": "web",
+  "shopify-traffic-no-sales": "systems",
+  "mobile-website-form-not-working": "web",
+  "customer-portal-or-existing-software": "systems",
+  "website-redesign-redirect-map": "search",
+  "ga4-more-leads-than-enquiries": "data",
   "chatgpt-search-small-business-visibility": "search",
   "website-enquiries-impact-on-small-business-sales": "web",
   "chatgpt-for-small-business-owners": "systems",
@@ -81,6 +91,16 @@ const noteTopics: Record<string, keyof typeof topics> = {
 };
 
 const noteCallsToAction: Record<string, Pick<NoteTopic, "ctaTitle" | "ctaDescription">> = {
+  "small-business-website-cost-mississauga": { ctaTitle: "Planning a website in Mississauga?", ctaDescription: "Tell me what customers need to do and what content you already have." },
+  "website-maintenance-cost-canada": { ctaTitle: "What should your monthly plan include?", ctaDescription: "Tell me what changes regularly and what you’d like someone to check." },
+  "woocommerce-local-pickup-missing": { ctaTitle: "Missing a pickup option?", ctaDescription: "Which products should a customer be able to collect together?" },
+  "woocommerce-variation-out-of-stock": { ctaTitle: "Which product is unavailable?", ctaDescription: "Share the product page and the size or colour that should be in stock." },
+  "wordpress-critical-error-editing-page": { ctaTitle: "Stuck editing a WordPress page?", ctaDescription: "Tell me whether the error happens on opening, saving or previewing." },
+  "shopify-traffic-no-sales": { ctaTitle: "Where do shoppers stop?", ctaDescription: "Share a product link and the step where you see the biggest drop." },
+  "mobile-website-form-not-working": { ctaTitle: "Can customers finish the form on a phone?", ctaDescription: "Tell me which phone you tried and the last button that worked." },
+  "customer-portal-or-existing-software": { ctaTitle: "Would a portal help?", ctaDescription: "Describe one request your team handles manually today." },
+  "website-redesign-redirect-map": { ctaTitle: "Planning to change page addresses?", ctaDescription: "Share a few public links that need to keep working." },
+  "ga4-more-leads-than-enquiries": { ctaTitle: "Do the enquiry counts disagree?", ctaDescription: "Share the counts and date range only. Leave personal details out." },
   "chatgpt-search-small-business-visibility": { ctaTitle: "Let’s make your business easier to find", ctaDescription: "Share your website and the services you offer. I can help you understand what could improve your visibility." },
   "website-enquiries-impact-on-small-business-sales": { ctaTitle: "Let’s look at how your website supports your sales", ctaDescription: "Tell me how customers usually contact you and what you would like your website to do better." },
   "chatgpt-for-small-business-owners": { ctaTitle: "Could AI make your workday a little easier?", ctaDescription: "Tell me which tasks take up your time. We can look for practical ways to simplify them." },

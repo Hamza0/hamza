@@ -21,7 +21,7 @@ import { ArrowUpRight } from "lucide-react";
 import Markdown from "react-markdown";
 
 export const metadata: Metadata = {
-  alternates: { canonical: DATA.url },
+  alternates: { canonical: DATA.url + "/" },
 };
 
 const SECTION_TITLE = "text-2xl font-semibold leading-tight tracking-[-0.03em] sm:text-3xl";
@@ -29,6 +29,8 @@ const SERVICE_PREVIEWS: Record<(typeof services)[number]["slug"], { title: strin
   "website-design-mississauga": { title: "Website design and redesign", summary: "New websites, better design and more enquiries." },
   "website-repair-toronto": { title: "Website repair", summary: "Broken pages, forms and checkout." },
   "wordpress-development-toronto-mississauga": { title: "WordPress development", summary: "Custom features, WooCommerce and ongoing care." },
+  "website-maintenance": { title: "Website maintenance", summary: "Regular updates, backups and checks on forms and bookings." },
+  "woocommerce-development-mississauga": { title: "WooCommerce development", summary: "Products, pickup, shipping and store integrations." },
   "existing-web-application-development-support": { title: "Web app development", summary: "New applications, fixes and integrations." },
 };
 
@@ -51,10 +53,10 @@ export default async function Page() {
   // Hand-picked for owners who need help with an existing website or app.
   // New publication dates do not displace these useful starting points.
   const featuredSlugs = [
-    "website-redesign-turn-visitors-into-customers",
+    "small-business-website-cost-mississauga",
     "chatgpt-search-small-business-visibility",
     "website-enquiries-impact-on-small-business-sales",
-    "chatgpt-for-small-business-owners",
+    "website-maintenance-cost-canada",
     "small-business-missed-enquiries-and-follow-ups",
     "fix-existing-website-without-rebuild",
     "fix-existing-lovable-app",
@@ -172,7 +174,7 @@ export default async function Page() {
 
       <section aria-labelledby="services-title" id="services">
         <h2 id="services-title" className={SECTION_TITLE}>Work with me</h2>
-        <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-muted-foreground">Working across the GTA and remotely.</p>
+        <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-muted-foreground">7+ years in development. Available across the GTA and remotely.</p>
         <ServiceContactActions />
         <ul className="service-list portfolio-project-featured mt-4 overflow-hidden rounded-[20px] border border-border/50">
           {services.map(service => (

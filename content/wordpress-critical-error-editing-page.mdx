@@ -1,0 +1,30 @@
+---
+title: "WordPress Critical Error When Editing Just One Page"
+publishedAt: "2026-12-17"
+dateLabel: "Dec 17, 2026"
+summary: "If visitors can still see your WordPress site, isolate an editor crash, a failed save or a broken preview before rolling back the whole website."
+---
+
+When WordPress reports a critical error on one editing screen but the public page still works, leave the published page in place. The editor can load tools and page data that a visitor never uses. Restoring the whole website could undo good work without fixing the cause.
+
+First, copy any unsaved text into a private document. Open the public page in a signed-out window. If visitors also see the error, start with [a public WordPress outage](/blog/wordpress-critical-error-help).
+
+## Which click caused the error?
+
+**Opening Edit.** Try opening a second page built with the same template, then a blank draft. Don’t publish either. If the other page works, note anything unusual about the failing page, such as an embedded calendar, a large gallery or a block supplied by a plugin.
+
+**Saving a change.** Before pressing Update again, check the public page and the last saved revision in a separate tab if you can. The new text might already be there. A later task, such as notifying another system, can fail after the page was saved. Repeating the action may repeat that task.
+
+**Opening Preview.** Compare a public view with the preview. A logged-in preview can include draft content and controls that ordinary visitors don’t receive. Keep preview links private. If the symptom is a spinning Elementor panel, try the [Elementor loading checks](/blog/elementor-editor-not-loading).
+
+## A useful five-minute handover
+
+Here’s the level of detail I’d want before looking at the hosting error log.
+
+> At 9:15 a.m. Toronto time, Edit opened on the Services page. Updating one sentence produced a critical error. The sentence appeared on the public page. A new draft saved normally.
+
+That example narrows the investigation to one action at a known time. Your host can check for a matching error. The administrator may also have received a [WordPress Recovery Mode email](https://wordpress.org/documentation/article/recovery-mode/). Treat its access link like a password.
+
+If a promotion is due today, avoid deleting the affected block or disabling every plugin on the live site. I’d reproduce the problem on a separate copy, narrow down the failing component, then check that the editor can save, reopen and update the page a second time.
+
+For [help repairing the WordPress editor](/services/wordpress-development-toronto-mississauga), tell me which click failed and whether the change reached the public page. Keep logs and login details out of the form.

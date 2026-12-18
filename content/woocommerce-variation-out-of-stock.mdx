@@ -1,0 +1,36 @@
+---
+title: "Why Does WooCommerce Say One Size Is Out of Stock?"
+publishedAt: "2026-12-17"
+dateLabel: "Dec 17, 2026"
+summary: "Trace a missing WooCommerce size or colour through product variations, shared stock and inventory updates without overselling the item."
+---
+
+If the product is available until a shopper selects a particular size or colour, check that exact combination. A quantity on the main product can be correct while the selected variation is unavailable, unpriced or managed separately.
+
+Suppose you have six navy jackets, including two mediums. The storefront lets customers buy a large but refuses a medium. Typing six into the medium’s stock field could let you sell four jackets you don’t have.
+
+## Start with the label on the shelf
+
+Write down the stock code, often called the SKU, from one medium jacket. In a private browser window, open the product, select navy and medium, then compare it with navy and large.
+
+What changes?
+
+- **Medium cannot be selected.** Check that this colour and size combination exists as an enabled variation. A list of possible sizes on its own doesn’t make each combination available for sale.
+- **The combination appears but has no price.** Open the variation and check its regular price. A blank price can prevent a variation from being sold.
+- **It says out of stock.** Check the variation’s stock status, quantity and whether it has its own inventory count. Also check for recent orders or stock held for pending purchases before correcting a count.
+
+[WooCommerce’s variable product guide](https://woocommerce.com/document/variable-product/) shows which settings belong to the parent product and which can vary by option.
+
+## Should the stock be shared?
+
+For a workshop with ten seats, a morning ticket with or without a printed workbook might draw from the same ten seats. Counting ten of each could overbook the room. Jackets in different sizes are usually the opposite. A large won’t fulfil an order for a medium.
+
+Decide what physical thing runs out. That’s the level where the stock count needs to make sense.
+
+## If the correct quantity keeps changing back
+
+Record the SKU, the time you checked and what the till and website each displayed. Compare again after the next scheduled inventory update. A repeatable change after a sync is a reason to investigate the connection before making more manual corrections.
+
+I’d ask which system is supposed to control stock, whether the two variations share a code and what happens to a return. Keep a copy of the current catalogue before any bulk edit.
+
+If the website is right and the problem appears only in search results, compare the [product information sent to Google](/blog/google-product-price-mismatch). If two systems disagree about what you can sell, I can [trace the WooCommerce inventory connection](/services/woocommerce-development-mississauga). A public link and the affected options are enough to begin.

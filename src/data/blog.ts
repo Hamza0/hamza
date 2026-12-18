@@ -54,6 +54,14 @@ export async function markdownToHTML(markdown: string) {
   return p.toString();
 }
 
+// The layout needs only public route names, never the full Markdown or hidden slugs.
+export function publicNotePaths() {
+  const dir = path.join(process.cwd(), "content");
+  return getMDXFiles(dir).filter(file =>
+    isIndexable(matter(fs.readFileSync(path.join(dir, file), "utf8")).data as Metadata)
+  ).map(file => "/blog/" + file.slice(0, -4));
+}
+
 export async function getPost(slug: string) {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return null;
   const filePath = path.join(process.cwd(), "content", `${slug}.mdx`);

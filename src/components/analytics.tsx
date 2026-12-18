@@ -1,38 +1,60 @@
 "use client";
 
-import { GA_ID, safePage, trackEvent } from "@/lib/analytics";
+import { GA_ID, contactEvent, pageType, recordPage, referral, trackEvent } from "@/lib/analytics";
 import Link from "next/link";
 import Script from "next/script";
-import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 
 export function Analytics({ production, paths }: { production: boolean; paths: string[] }) {
+  const router = useRouter();
   const pathname = usePathname();
   const [eligible, setEligible] = useState(false);
   const [ready, setReady] = useState(false);
-  const lastPage = useRef<string | null>(null);
   const pathsKey = paths.join("\n");
 
   useEffect(() => {
     const live = production && window.location.origin === "https://www.hamzashakeel.ca";
     setEligible(live);
     const initialized = window.portfolioAnalytics?.ready ?? false;
-    window.portfolioAnalytics = { enabled: live, ready: initialized, paths: pathsKey.split("\n") };
+    window.portfolioAnalytics = { ...window.portfolioAnalytics, enabled: live, ready: initialized, paths: pathsKey.split("\n") };
     setReady(initialized);
     // Retire the former preference without storing a new analytics choice.
     try { localStorage.removeItem("hamza-analytics-v1"); } catch { /* Storage may be unavailable. */ }
     const click = (event: MouseEvent) => {
       const target = event.target instanceof Element ? event.target.closest("a") : null;
       if (!target) return;
-      if (target.href === "https://www.linkedin.com/in/mianhamza") trackEvent("linkedin_click", { location: target.closest("#contact") ? "section" : "dock" });
-      if (target.href === "tel:+16476139953") trackEvent("call_click", { location: "dock" });
+      const url = new URL(target.href, window.location.href);
+      const type = pageType(window.location.pathname);
+      if (url.protocol === "tel:") trackEvent("phone_click", { location: "dock" });
+      else if (url.protocol === "mailto:") trackEvent("email_click");
+      else if (url.origin === window.location.origin) {
+        if (url.hash === "#get-help" && url.pathname === window.location.pathname) {
+          trackEvent(contactEvent(), { location: type === "note" ? "article" : "hero" });
+        } else if (url.pathname.startsWith("/services/")) {
+          // Markdown emits plain anchors. Keep ordinary service visits in the router
+          // so the browser can finish reporting the note interaction before unloading.
+          if (type === "note" && target.closest(".note-prose, .note-lead") && !target.target &&
+              !event.defaultPrevented && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey && event.button === 0) {
+            event.preventDefault();
+            router.push(url.pathname + url.search + url.hash);
+          }
+          trackEvent(type === "note" ? "note_to_service_click" : "cta_click", {
+            destination: url.pathname, location: type === "note" ? "article" : "service_list",
+          });
+        }
+      } else if (target.closest(".portfolio-project-card, [data-project]")) {
+        trackEvent("external_project_click", { location: "project" });
+      } else if (target.href === "https://www.linkedin.com/in/mianhamza" || target.href === "https://github.com/Hamza0") {
+        trackEvent("social_click", { destination: url.hostname === "github.com" ? "github" : "linkedin" });
+      }
     };
     document.addEventListener("click", click);
     return () => { document.removeEventListener("click", click); };
-  }, [production, pathsKey]);
+  }, [production, pathsKey, router]);
 
   const initialize = () => {
-    if (!window.portfolioAnalytics?.enabled) return;
+    if (!window.portfolioAnalytics?.enabled || window[`ga-disable-${GA_ID}`]) return;
     if (!window.gtag) {
       window.dataLayer = window.dataLayer || [];
       window.gtag = function () { window.dataLayer!.push(arguments); };
@@ -40,7 +62,8 @@ export function Analytics({ production, paths }: { production: boolean; paths: s
       window.gtag("js", new Date());
       window.gtag("config", GA_ID, {
         send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false,
-        ignore_referrer: true, page_title: "Portfolio", page_referrer: "", page_location: `https://www.hamzashakeel.ca${safePage(window.location.pathname)}`,
+        page_title: "Portfolio", page_referrer: referral(document.referrer),
+        page_location: "https://www.hamzashakeel.ca" + (paths.includes(window.location.pathname) ? window.location.pathname : "/"),
       });
     }
     window.portfolioAnalytics.ready = true;
@@ -49,11 +72,7 @@ export function Analytics({ production, paths }: { production: boolean; paths: s
 
   useEffect(() => {
     if (!eligible || !ready || !window.portfolioAnalytics?.enabled) return;
-    const path = safePage(pathname);
-    if (lastPage.current === path) return;
-    const pageTitle = path === "/" ? "Home" : path === "/privacy" ? "Privacy" : path === "/google-business-profile-help" ? "Google Business Profile help" : path === "/tools/business-email-checker" ? "Business email checker" : path === "/tools" || path.startsWith("/tools/") ? "Website tools" : path.startsWith("/services/") ? "Development services" : path.startsWith("/projects/") ? "Engineering case study" : "Notes";
-    window.gtag?.("event", "page_view", { send_to: GA_ID, page_location: `https://www.hamzashakeel.ca${path}`, page_referrer: lastPage.current ? `https://www.hamzashakeel.ca${lastPage.current}` : "", page_title: pageTitle });
-    lastPage.current = path;
+    recordPage(pathname, document.referrer);
   }, [pathname, eligible, ready]);
 
   return <>

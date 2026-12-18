@@ -4,6 +4,12 @@ import { fileURLToPath } from "node:url";
 const nextConfig = {
   reactStrictMode: true,
   outputFileTracingRoot: fileURLToPath(new URL(".", import.meta.url)),
+  async headers() {
+    const sha = process.env.VERCEL_GIT_COMMIT_SHA;
+    return process.env.VERCEL_ENV === "production" && sha
+      ? [{ source: "/sitemap.xml", headers: [{ key: "X-Sitemap-Revision", value: sha }] }]
+      : [];
+  },
   async redirects() {
     const consolidatedNotes = {
       "the-difference-between-a-website-and-a-digital-platform": "when-a-website-becomes-a-system",

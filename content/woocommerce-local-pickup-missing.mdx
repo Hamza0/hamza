@@ -1,0 +1,36 @@
+---
+title: "Why Is Local Pickup Missing at WooCommerce Checkout?"
+publishedAt: "2026-12-17"
+dateLabel: "Dec 17, 2026"
+summary: "Find out which pickup settings your WooCommerce checkout uses and test one product, one address and one mixed basket before changing delivery rules."
+---
+
+Start by finding out which checkout your store uses. WooCommerce has two built-in ways to offer local pickup. It’s possible to configure a pickup location in one place while customers are using the other checkout.
+
+Put a single physical item in a fresh cart. Choose something you know the shop can hand over today. A downloadable product alone makes a poor test because it may need no shipping at all.
+
+## Find the checkout that customers actually reach
+
+In WooCommerce settings, check which page is assigned to checkout. Open that page in the WordPress editor without saving changes. Look for a Checkout block or the older WooCommerce checkout shortcode. A page builder or a pickup extension may supply its own controls.
+
+**If you use the Checkout block**, check WooCommerce settings under Shipping, then Local Pickup. Confirm pickup is enabled and at least one intended location is active. Look for the pickup choice alongside delivery. A shopper can choose a location before entering a shipping address. [WooCommerce explains block pickup here](https://woocommerce.com/document/woocommerce-store-editing/customizing-cart-and-checkout/checkout-block/woocommerce-blocks-local-pickup/).
+
+**If you use the classic shortcode**, check the [local pickup method in shipping zones](https://woocommerce.com/document/local-pickup/). The address can change which zone matches. A method added to a broad Ontario zone may never be offered to someone who matches a more specific zone first.
+
+Avoid switching both systems on as a quick fix. A duplicate option can leave staff wondering which pickup instructions the customer saw.
+
+## Recreate three baskets at the counter
+
+Imagine a Mississauga shop that offers collection for lamps but ships shades from a supplier.
+
+1. Put only the lamp in the cart. Record whether the store location appears and whether the address is right.
+2. Keep the lamp. Change only the delivery postal code. If pickup changes too, check which zone or extension uses the destination.
+3. Restore the original address and add a shade. If pickup disappears, ask whether both products can actually be collected together. A supplier rule or separate shipment may explain the difference.
+
+You can stop before paying. If customers see [no shipping options at all](/blog/woocommerce-no-shipping-options), investigate the shipping setup more broadly.
+
+## Decide what the order should say
+
+A button labelled pickup is only part of the job. In a test order, check the collection point on the confirmation, the staff view and any packing instructions. Agree on what staff should do with a mixed basket before paying for a customization.
+
+If the behaviour changes with product combinations or a custom checkout, send me the public product links and your intended pickup rule. I can [review the WooCommerce checkout](/services/woocommerce-development-mississauga) without needing a customer’s order details.

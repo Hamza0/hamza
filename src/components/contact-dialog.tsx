@@ -128,7 +128,7 @@ export default function ContactDialog({ open, onOpenChange, restoreFocus, inline
         setReceiptAccepted(data.confirmation === "accepted");
         setSuccess(true);
         setStatus("");
-        trackEvent("contact_submit_success", { category });
+        trackEvent("generate_lead", { category });
       } else {
         if (!wasUncertain && [400, 403, 413, 429].includes(r.status)) attempt.current.uncertain = false;
         if (r.status === 429) {
@@ -160,7 +160,7 @@ export default function ContactDialog({ open, onOpenChange, restoreFocus, inline
     }
     if (!started) {
       setStarted(true);
-      trackEvent("contact_open", { location: "section", category: "project" });
+      trackEvent("contact_click", { location: "inline", category: "project" });
     }
     inlineNavigated.current = true;
     setStatus("");
@@ -205,10 +205,16 @@ export default function ContactDialog({ open, onOpenChange, restoreFocus, inline
             <Description className="mt-3 text-sm leading-relaxed text-muted-foreground">{quick === "urgent" ? "Tell me what’s wrong. I’ll confirm my availability." : "Tell me what you’d like to improve."}</Description>
           </>
         ) : <>
-        <Heading ref={title} tabIndex={-1} id={isInline ? `${fieldId}-heading` : undefined} className={isInline ? "text-xl font-semibold tracking-tight outline-none" : "pr-8 text-xl font-semibold tracking-tight outline-none"}>{isInline ? (step === 1 ? "What’s happening?" : "Where can I reach you?") : (step === 1 ? "What brings you here?" : selected?.title)}</Heading>
-        <Description className="mt-2 text-sm text-muted-foreground">{isInline ? (step === 1 ? "You don’t need to know the cause. Tell me what you’re trying to do and where it gets stuck." : "I’ll use your email to reply about this issue.") : (step === 1 ? "Have a project, role, or collaboration in mind? Tell me a little about it." : selected?.description)}</Description>
+        <Heading ref={title} tabIndex={-1} id={isInline ? `${fieldId}-heading` : undefined} className={isInline ? "text-xl font-semibold tracking-tight outline-none" : "pr-8 text-xl font-semibold tracking-tight outline-none"}>{isInline ? (step === 1 ? inline?.title : "Where can I reach you?") : (step === 1 ? "What brings you here?" : selected?.title)}</Heading>
+        <Description className="mt-2 text-sm text-muted-foreground">{isInline ? (step === 1 ? inline?.description : "I’ll use your email to reply about this issue.") : (step === 1 ? "Have a project, role, or collaboration in mind? Tell me a little about it." : selected?.description)}</Description>
         </>}
-        {isInline && step === 1 ? <form key="note-problem" className="contact-step mt-5 space-y-4" onSubmit={continueInline}>
+        {isInline && step === 1 ? <form key="note-problem" className="contact-step mt-5 space-y-4" onSubmit={continueInline}
+          onFocusCapture={() => {
+            if (!started) {
+              setStarted(true);
+              trackEvent("contact_click", { location: "inline", category: "project" });
+            }
+          }}>
           <label htmlFor={`${fieldId}-problem`} className="sr-only">What’s happening?</label>
           <textarea id={`${fieldId}-problem`} name="message" required minLength={CONTACT_LIMITS.messageMin} maxLength={CONTACT_LIMITS.message} rows={4} value={fields.message} onChange={event => { setFields(value => ({ ...value, message: event.target.value })); setStatus(""); }} placeholder="Tell me a little about it. A website or app link helps." className={`${fieldClass} note-message-field block min-h-[108px] resize-y rounded-xl p-3 leading-relaxed`} />
           {inline?.starters?.length ? (
@@ -249,7 +255,7 @@ export default function ContactDialog({ open, onOpenChange, restoreFocus, inline
         </form> : step === 1 ? <form className="contact-step mt-6 space-y-4" onSubmit={event => { event.preventDefault(); if (category) { setStep(2); setStatus(""); } }}>
           <fieldset className="space-y-2" disabled={attempt.current.uncertain}><legend className="sr-only">Enquiry type</legend>{OPTIONS.map(option => <label key={option} className="flex min-h-12 cursor-pointer items-center gap-3 rounded-md border p-3 text-sm has-[:checked]:border-primary"><input type="radio" name="category" value={option} checked={category === option} onChange={() => { if (category !== option) setFields(value => ({ ...value, context: "" })); setCategory(option); }} required className="accent-primary" />{CONTACT_CATEGORIES[option].label}</label>)}</fieldset>
           <Button type="submit" className="w-full" disabled={!category}>Continue</Button>
-        </form> : <form key="contact-details" className={isQuick ? "contact-step mt-4 space-y-3" : "contact-step mt-5 space-y-3"} aria-busy={sending} onFocusCapture={() => { if (isInline && !started) { setStarted(true); trackEvent("contact_open", { location: "section", category: "project" }); } }} onSubmit={submit} onInvalid={() => setStatus("Please check the required fields.")}>
+        </form> : <form key="contact-details" className={isQuick ? "contact-step mt-4 space-y-3" : "contact-step mt-5 space-y-3"} aria-busy={sending} onFocusCapture={() => { if (isInline && !started) { setStarted(true); trackEvent("contact_click", { location: "inline", category: "project" }); } }} onSubmit={submit} onInvalid={() => setStatus("Please check the required fields.")}>
           {!isInline && !isQuick && <div><label htmlFor={`${fieldId}-name`} className="block text-sm">Name</label><input id={`${fieldId}-name`} name="name" autoComplete="name" placeholder="Your name" required maxLength={CONTACT_LIMITS.name} value={fields.name} readOnly={sending || attempt.current.uncertain} onChange={event => setFields(value => ({ ...value, name: event.target.value }))} className={fieldClass} /></div>}
           <div><label htmlFor={`${fieldId}-email`} className="block text-sm">Email</label><input id={`${fieldId}-email`} name="email" type="email" inputMode="email" autoComplete="email" placeholder="you@example.com" required maxLength={CONTACT_LIMITS.email} value={fields.email} readOnly={sending || attempt.current.uncertain} onChange={event => setFields(value => ({ ...value, email: event.target.value }))} className={isInline || isQuick ? `${fieldClass} note-message-field rounded-xl py-3` : fieldClass} /></div>
           {!isInline && !isQuick && <div><label htmlFor={`${fieldId}-context`} className="block text-sm">{selected?.contextLabel}</label><input id={`${fieldId}-context`} name="context" autoComplete="off" placeholder={selected?.contextPlaceholder} required maxLength={CONTACT_LIMITS.context} value={fields.context} readOnly={sending || attempt.current.uncertain} onChange={event => setFields(value => ({ ...value, context: event.target.value }))} className={fieldClass} /></div>}

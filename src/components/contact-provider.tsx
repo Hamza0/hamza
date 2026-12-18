@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { trackEvent, type ContactTrigger as TriggerLocation } from "@/lib/analytics";
+import { contactEvent, trackEvent, type ContactTrigger as TriggerLocation } from "@/lib/analytics";
 import dynamic from "next/dynamic";
 import { createContext, forwardRef, useContext, useRef, useState, type ComponentPropsWithoutRef, type ReactNode } from "react";
 
@@ -21,7 +21,7 @@ export function ContactProvider({ available, children }: { available: boolean; c
     setQuick(mode);
     setLoaded(true);
     setOpen(true);
-    trackEvent("contact_open", { location, ...(mode ? { category: "project" as const } : {}) });
+    trackEvent(contactEvent(), { location, ...(mode ? { category: "project" as const } : {}) });
   };
   return <ContactContext.Provider value={{ available, openContact }}>
     {children}
@@ -47,7 +47,7 @@ export function ServiceContactActions() {
     <div className="mt-4">
       {available ? (
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <Button type="button" className="h-11 rounded-full px-5" onClick={event => openContact("section", event.currentTarget, "general")}>Get in touch</Button>
+          <Button type="button" className="h-11 rounded-full px-5" onClick={event => openContact("section", event.currentTarget, "general")}>Discuss your project</Button>
           <Button type="button" variant="outline" className="h-11 rounded-full px-5 shadow-none" onClick={event => openContact("section", event.currentTarget, "urgent")}>Urgent help</Button>
         </div>
       ) : (

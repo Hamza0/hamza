@@ -4,8 +4,7 @@ import Navbar from "@/components/navbar";
 import { Analytics } from "@/components/analytics";
 import { ContactProvider } from "@/components/contact-provider";
 import { contactFormAvailable } from "@/lib/contact/config";
-import fs from "node:fs";
-import path from "node:path";
+import { publicNotePaths } from "@/data/blog";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
@@ -21,9 +20,10 @@ const fontSans = FontSans({
   display: "swap",
 });
 
-const analyticsPaths = ["/", "/projects/production-operations-platform", "/google-business-profile-help", "/blog", "/privacy", "/tools", ...tools.map(toolPath), ...services.map(servicePath), ...fs.readdirSync(path.join(process.cwd(), "content")).filter(file => file.endsWith(".mdx")).map(file => `/blog/${file.slice(0, -4)}`)];
+const analyticsPaths = ["/", "/projects/production-operations-platform", "/google-business-profile-help", "/blog", "/privacy", "/tools", ...tools.map(toolPath), ...services.map(servicePath)];
 
 export const metadata: Metadata = {
+  verification: { other: { "msvalidate.01": "4998533FC4BB79B36EA95C9594F6C683" } },
   metadataBase: new URL(DATA.url),
   title: {
     default: SOCIAL_PREVIEW.title,
@@ -77,7 +77,7 @@ export default function RootLayout({
             <div className="max-w-2xl mx-auto py-12 sm:py-24 px-6">
             {children}
             <Navbar />
-            <Analytics production={process.env.NODE_ENV === "production" && (!process.env.VERCEL_ENV || process.env.VERCEL_ENV === "production")} paths={analyticsPaths} />
+            <Analytics production={process.env.NODE_ENV === "production" && (!process.env.VERCEL_ENV || process.env.VERCEL_ENV === "production")} paths={[...analyticsPaths, ...publicNotePaths()]} />
             </div>
             </ContactProvider>
           </TooltipProvider>

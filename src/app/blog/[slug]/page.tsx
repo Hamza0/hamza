@@ -98,7 +98,7 @@ export default async function Blog({
             <div className="min-w-0">
               <p className="text-[14px] font-semibold leading-snug"><Link href="/#about" rel="author" className="rounded-sm hover:underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring">{AUTHOR.name}</Link></p>
               <p className="mt-0.5 text-[12px] leading-relaxed text-muted-foreground">
-                Software developer · Greater Toronto Area · Founder of{" "}
+                Software developer · Mississauga · Founder of{" "}
                 <Link href="https://www.codedsquare.com/" className="underline underline-offset-4">Coded Square</Link>
               </p>
             </div>
@@ -107,7 +107,7 @@ export default async function Blog({
         {lead && <div className="note-lead prose max-w-none dark:prose-invert" dangerouslySetInnerHTML={{ __html: lead }} />}
         {errorExample && <NoteErrorExample example={errorExample} />}
         <NoteWorkflow slug={post.slug} />
-        {!errorExample && hasContextualStarters(post.slug) && <p className="mb-6 text-sm"><a href="#get-help" className="font-medium text-[hsl(var(--note-accent))] underline underline-offset-4">Dealing with this right now? Tell me what’s happening.</a></p>}
+        {!errorExample && hasContextualStarters(post.slug) && <p className="mb-6 text-sm"><a href="#get-help" className="font-medium text-[hsl(var(--note-accent))] underline underline-offset-4">Ask me about this</a></p>}
         {showContents && (
           <nav aria-label="In this note" className="note-contents mb-7 rounded-[18px] p-4 sm:p-5">
             <p className="text-[14px] font-semibold">In this note</p>
