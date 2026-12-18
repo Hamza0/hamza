@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 const SECTION_TITLE = "text-2xl font-semibold leading-tight tracking-[-0.03em] sm:text-3xl";
 const SERVICE_PREVIEWS: Record<(typeof services)[number]["slug"], { title: string; summary: string }> = {
   "website-design-mississauga": { title: "Website design and redesign", summary: "New websites, better design and more enquiries." },
-  "website-repair-toronto": { title: "Website repair", summary: "Broken pages, forms and checkout." },
+  "website-repair-toronto": { title: "Website repair", summary: "Broken pages, contact forms and Shopify checkout." },
   "wordpress-development-toronto-mississauga": { title: "WordPress development", summary: "Custom features, WooCommerce and ongoing care." },
   "vibe-coding-support": { title: "AI-built website and app support", summary: "Code reviews, fixes, help launching and ongoing care." },
   "website-maintenance": { title: "Website maintenance", summary: "Regular updates, backups and checks on forms and bookings." },
@@ -116,7 +116,7 @@ export default async function Page() {
                 mainEntityOfPage: { "@id": `${DATA.url}/#profile` },
                 contactPoint: {
                   "@type": "ContactPoint", contactType: "Professional enquiries", url: `${DATA.url}/#contact`,
-                  areaServed: { "@type": "Place", name: PROFILE.location },
+                  areaServed: PROFILE.serviceAreas,
                 },
                 alumniOf: { "@type": "CollegeOrUniversity", name: DATA.education[0].school, url: DATA.education[0].href },
                 hasCredential: { "@type": "EducationalOccupationalCredential", name: DATA.education[0].degree, credentialCategory: "Bachelor of Computer Science" },
@@ -175,7 +175,7 @@ export default async function Page() {
 
       <section aria-labelledby="services-title" id="services">
         <h2 id="services-title" className={SECTION_TITLE}>Work with me</h2>
-        <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-muted-foreground">7+ years in development. Hire me for a specific fix, a new project or ongoing support across the GTA and remotely.</p>
+        <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-muted-foreground">I’m based in the Greater Toronto Area and work remotely with businesses across Canada and the US. If you’re elsewhere, tell me your time zone and what you need.</p>
         <ServiceContactActions />
         <ul className="service-list portfolio-project-featured mt-4 overflow-hidden rounded-[20px] border border-border/50">
           {services.map(service => (

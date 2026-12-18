@@ -1,11 +1,14 @@
+import { PROFILE } from "../lib/site";
+
 export const services = [
   {
     slug: "website-design-mississauga",
     title: "Website design and development in Mississauga",
     searchTitle: "Website Design & Development in Mississauga",
     description: "Website design and redesign for small businesses in Mississauga, Toronto and the GTA. Mobile-friendly pages, clear customer journeys, SEO and enquiry forms.",
-    intro: "Your website should make it easy for people to understand your business, trust your work and get in touch. I design and develop websites for small businesses in Mississauga and across the GTA, and work with clients remotely. Whether you need a new site or want to improve the one you already have, we can start with what matters to your business.",
-    areas: ["Mississauga", "Greater Toronto Area"],
+    intro: "What should someone be able to do on your site? For a contractor, it might be sending a photo with a quote request. For a clinic, it might be booking a visit at the right office. I build sites around those tasks for small businesses in Mississauga and across the GTA.",
+    areas: ["Mississauga, Ontario, Canada", "Greater Toronto Area, Ontario, Canada"],
+    updatedAt: "2026-12-18T05:45:04Z",
     heading: "A website that works for your business",
     sections: [
       { title: "Starting a business or launching a new website?", body: "We can plan the pages customers need, from your services and about page to booking or quote requests. I can build a mobile-friendly website using a platform that suits how you want to manage it, rather than asking you to learn a technical system you do not need." },
@@ -40,14 +43,15 @@ export const services = [
   {
     slug: "website-repair-toronto",
     title: "Website repair and technical support",
-    searchTitle: "Website Repair in Toronto & Mississauga",
-    description: "Get help with broken forms, Shopify checkout, DNS or downtime. A Mississauga developer can investigate the problem and test the repair with you.",
-    intro: "Website down, missing enquiries or checkout not working? Tell me what is happening. I’ll investigate the issue and discuss the best way to fix it before making changes.",
-    areas: ["Toronto", "Greater Toronto Area"],
+    searchTitle: "Website Repair & Shopify Checkout Support",
+    description: "Get remote help with a broken form, Shopify checkout, DNS or a site that went down after an update. I’ll test the repair with you.",
+    intro: "If orders stopped or enquiries went quiet, tell me the last step that worked. I’ll try to reproduce the problem and explain what I’d change before touching the live site. I handle repairs remotely for businesses in Toronto and beyond.",
+    areas: PROFILE.serviceAreas,
+    updatedAt: "2026-12-18T05:45:04Z",
     heading: "Where does the customer get stuck?",
     sections: [
       { title: "Website contact form not sending emails", body: "I follow a test enquiry from the form to the inbox or CRM. Whether the entry was saved, the notification was sent, or your team received it determines which part needs attention." },
-      { title: "Shopify checkout or payment not working", body: "For Shopify troubleshooting, one failing basket is a useful starting point. A missing delivery option, a discount rejected at checkout and a declined payment each need a different check. Share the product, the step and the exact message you see." },
+      { title: "Shopify checkout or payment not working", body: "If a Canadian order works but a US order fails, I’ll test the same cart with a Canadian postal code and a US ZIP code. That helps narrow the problem down to shipping, a discount or payment. Send the product link and the message you see, without customer or card details." },
       { title: "Website down after an update or hosting change", body: "Tell me when it last worked and whether the issue affects one page or the whole site. I’ll compare the affected journey with a working one and agree on a repair you can test before it goes live. The final check is the original task, such as a quote reaching its intended inbox." },
       { title: "SSL certificate, DNS and website connection errors", body: "If the browser says your connection is not private, the site cannot be reached, or a page redirects too many times, I check the domain, HTTPS connection and hosting settings before touching the website content. I have handled DNS, hosting changes and email configuration in my website development work." },
       { title: "Can you fix a website someone else built?", body: "Yes. I can review an existing WordPress, Shopify or custom website when the original developer is unavailable. For a one-off repair, we agree on the affected feature, access and scope. If the website is down or orders have stopped, let me know how urgent the issue is so I can confirm my availability." },
@@ -72,11 +76,12 @@ export const services = [
   },
   {
     slug: "wordpress-development-toronto-mississauga",
-    title: "WordPress development in Mississauga and Toronto",
+    title: "WordPress development and support",
     searchTitle: "WordPress Developer in Mississauga & Toronto",
-    description: "Hire a Mississauga WordPress developer to repair editing errors, build reusable pages, improve mobile layouts or support an existing site in the GTA.",
-    intro: "If you need a developer every time you change a service or publish a promotion, I can simplify the editing process. I work directly with business owners and agencies on WordPress builds, Elementor layouts and repairs.",
-    areas: ["Toronto", "Mississauga"],
+    description: "Work with a WordPress developer in the Toronto area on a new site, a critical error or ongoing remote support for an existing site.",
+    intro: "If your site shows a critical error, tell me whether customers can still use it and what changed last. I can help remotely with repairs, Elementor issues and ongoing updates. I also build WordPress sites for businesses and agencies in Mississauga and Toronto.",
+    areas: PROFILE.serviceAreas,
+    updatedAt: "2026-12-18T05:45:04Z",
     heading: "What needs to change in WordPress?",
     sections: [
       { title: "Give editors a reusable page", body: "If adding a service means copying an old page and fixing its spacing by hand, I can build a template with fields for the details that actually vary. We can try it with your longest service name and a real photo, then have an editor publish a sample." },
@@ -105,9 +110,10 @@ export const services = [
     slug: "vibe-coding-support",
     title: "Built something with AI? I can help you finish it.",
     searchTitle: "AI-Built Website & App Support | Vibe Coding Help",
-    description: "Hire a developer in Mississauga to review your AI-built site, fix sign-in or payments, finish your app and look after it once it’s live.",
-    intro: "Maybe you built a site in Lovable or an app in Replit. The first version looks good, but a customer can’t sign in or a payment goes through without a booking. I’m Hamza Shakeel, a full-stack developer in Mississauga and founder of Coded Square. Show me what works so far. I can review the code, explain what needs attention and help you take the next step.",
-    areas: ["Mississauga", "Greater Toronto Area"],
+    description: "Get help finishing a Lovable site or Replit app. I review the code, fix sign-in and payment problems, and look after your app after launch.",
+    intro: "Maybe you built a site in Lovable or an app in Replit. A payment goes through, but the booking never appears. Show me that step with a test booking. I can review the code remotely, explain what’s missing and help you get the app ready for customers.",
+    areas: PROFILE.serviceAreas,
+    updatedAt: "2026-12-18T05:45:04Z",
     heading: "AI-built website and app support",
     sections: [
       { title: "Can you take over my vibe-coded project?", body: "Often, yes. We can start with a short walk through the app. I’ll check what you can edit, where the code and data live and how you publish a change. I’ll tell you what I’d keep, what I’d fix first and what can wait. You keep control of the accounts." },
@@ -138,10 +144,11 @@ export const services = [
   {
     slug: "existing-web-application-development-support",
     title: "Web app development and support",
-    searchTitle: "Custom Web App Development & Support in the GTA",
-    description: "Build a custom business app or get help with an existing Lovable, React or Supabase project. Work directly with a developer in Mississauga and the GTA.",
-    intro: "I build custom business software, customer portals and subscription apps (SaaS). I can also take over an existing app, connect it to your other tools and look after it as your business grows.",
-    areas: ["Greater Toronto Area"],
+    searchTitle: "Custom Web App Development & Ongoing Support",
+    description: "Hire an independent developer to build a customer portal, connect business systems or take over an existing React or Supabase app.",
+    intro: "I build customer portals, subscription apps and software for day-to-day work. If you’re changing developers, we can start with a remote walkthrough of the app you have. I’ll check what your team relies on and plan the handover around it.",
+    areas: PROFILE.serviceAreas,
+    updatedAt: "2026-12-18T05:45:04Z",
     heading: "Start with one workflow",
     sections: [
       { title: "Build a custom business application", body: "If spreadsheets or disconnected tools are slowing your team down, we can plan a focused application around one real task. Examples include customer portals, dashboards, order management and approvals. I can discuss what belongs in the first version, how people access it and what data it needs, before we agree on development." },
@@ -173,10 +180,11 @@ export const services = [
   {
     slug: "website-maintenance",
     title: "Website maintenance and ongoing support",
-    searchTitle: "Website Maintenance in Mississauga & Toronto",
-    description: "Plan WordPress updates, backup checks, small changes and regular tests of your forms and bookings with an independent developer in Mississauga.",
-    intro: "If you only hear about a broken form when a customer calls, let’s put a regular check in place. I can maintain an existing business website and handle small changes for your team. I work from Mississauga with businesses across the GTA.",
-    areas: ["Mississauga", "Greater Toronto Area"],
+    searchTitle: "Website Maintenance & Ongoing WordPress Support",
+    description: "Get ongoing help with WordPress updates, Shopify changes, backups and monthly checks of your forms and bookings. Remote support across Canada and the US.",
+    intro: "If you only hear about a broken form when a customer calls, let’s put a regular check in place. I look after business websites remotely from Ontario. We’ll agree on what I’ll check, when updates can go live in your time zone and who to contact if something breaks.",
+    areas: PROFILE.serviceAreas,
+    updatedAt: "2026-12-18T05:45:04Z",
     heading: "What would I look after?",
     sections: [
       { title: "Monthly help for business sites and stores", body: "I can manage content changes, troubleshoot WordPress and Shopify issues, check page speed and look after hosting and releases. We can review Analytics and Google Search Console together to decide what needs work next." },
@@ -208,7 +216,8 @@ export const services = [
     searchTitle: "WooCommerce Developer in Mississauga",
     description: "Get help with WooCommerce product options, local pickup, delivery rules and checkout. Work directly with a Mississauga developer on your existing store.",
     intro: "Describe an order your shop should be able to take. I can build or repair the WooCommerce features that get it from the product page to the person packing it. My WordPress agency work includes WooCommerce workflows, plugin compatibility and production support.",
-    areas: ["Mississauga", "Toronto", "Greater Toronto Area"],
+    areas: ["Mississauga, Ontario, Canada", "Greater Toronto Area, Ontario, Canada"],
+    updatedAt: "2026-12-17",
     heading: "From a store policy to a test order",
     sections: [
       { title: "Products and inventory", body: "If a size is available in your shop but sold out online, I trace the exact variation, its stock settings and any inventory connection. For a new catalogue I can plan how staff will add and maintain those options." },

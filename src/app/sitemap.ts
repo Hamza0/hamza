@@ -56,7 +56,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...tools.map(tool => ({ url: SITE_URL + toolPath(tool), lastModified: "2026-11-28" })),
     ...services.map(service => ({
       url: SITE_URL + servicePath(service),
-      lastModified: service.slug === "woocommerce-development-mississauga" ? "2026-12-17" : "2026-12-18",
+      lastModified: service.updatedAt,
     })),
     ...posts.map((post) => ({
       url: `${SITE_URL}/blog/${post.slug}`,

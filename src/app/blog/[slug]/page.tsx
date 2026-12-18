@@ -98,7 +98,7 @@ export default async function Blog({
             <div className="min-w-0">
               <p className="text-[14px] font-semibold leading-snug"><Link href="/#about" rel="author" className="rounded-sm hover:underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring">{AUTHOR.name}</Link></p>
               <p className="mt-0.5 text-[12px] leading-relaxed text-muted-foreground">
-                Software developer · Mississauga · Founder of{" "}
+                Software developer · Founder of{" "}
                 <Link href="https://www.codedsquare.com/" className="underline underline-offset-4">Coded Square</Link>
               </p>
             </div>
