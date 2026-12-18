@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ErrorExample } from "@/lib/note-helpers";
 import { AlertTriangle, FileWarning } from "lucide-react";
 
@@ -23,7 +24,7 @@ export function NoteErrorExample({ example }: { example: ErrorExample }) {
       </div>
       <figcaption className="border-t px-5 pt-3 text-[12px] leading-relaxed text-muted-foreground">Illustrative error screen. Appearance may vary.</figcaption>
       <div className="px-5 pb-4 pt-2">
-        <a href="#get-help" className="text-sm font-medium text-[hsl(var(--note-accent))] underline underline-offset-4">Seeing this now? Tell me what happened.</a>
+        <Link prefetch={false} href="#get-help" className="text-sm font-medium text-[hsl(var(--note-accent))] underline underline-offset-4">Seeing this now? Tell me what happened.</Link>
       </div>
     </figure>
   );

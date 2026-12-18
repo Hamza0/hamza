@@ -29,13 +29,20 @@ export function Analytics({ production, paths }: { production: boolean; paths: s
       if (url.protocol === "tel:") trackEvent("phone_click", { location: "dock" });
       else if (url.protocol === "mailto:") trackEvent("email_click");
       else if (url.origin === window.location.origin) {
+        // Native fragment navigation drops Next's history state. Keep Markdown
+        // jumps in the router so Back restores the article after a client transition.
+        const markdownClick = type === "note" && target.closest(".note-prose, .note-lead") && !target.target &&
+          !event.defaultPrevented && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey && event.button === 0;
+        if (markdownClick && url.hash && url.pathname === window.location.pathname) {
+          event.preventDefault();
+          router.push(url.pathname + url.search + url.hash);
+        }
         if (url.hash === "#get-help" && url.pathname === window.location.pathname) {
           trackEvent(contactEvent(), { location: type === "note" ? "article" : "hero" });
         } else if (url.pathname.startsWith("/services/")) {
           // Markdown emits plain anchors. Keep ordinary service visits in the router
           // so the browser can finish reporting the note interaction before unloading.
-          if (type === "note" && target.closest(".note-prose, .note-lead") && !target.target &&
-              !event.defaultPrevented && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey && event.button === 0) {
+          if (markdownClick) {
             event.preventDefault();
             router.push(url.pathname + url.search + url.hash);
           }

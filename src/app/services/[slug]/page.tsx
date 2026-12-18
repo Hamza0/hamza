@@ -39,7 +39,7 @@ export default async function ServicePage({ params }: PageProps) {
       <header className="space-y-4">
         <h1 className="page-opening-title text-balance text-3xl font-semibold tracking-tight sm:text-4xl">{service.title}</h1>
         <p className="text-base leading-relaxed text-muted-foreground">{service.intro}</p>
-        <a href="#get-help" className="inline-flex min-h-11 items-center rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">{service.action}</a>
+        <Link prefetch={false} href="#get-help" className="inline-flex min-h-11 items-center rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">{service.action}</Link>
       </header>
       <section aria-labelledby="service-scope" className="space-y-5">
         <h2 id="service-scope" className="text-xl font-semibold tracking-tight">{service.heading}</h2>

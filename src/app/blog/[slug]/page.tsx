@@ -107,12 +107,12 @@ export default async function Blog({
         {lead && <div className="note-lead prose max-w-none dark:prose-invert" dangerouslySetInnerHTML={{ __html: lead }} />}
         {errorExample && <NoteErrorExample example={errorExample} />}
         <NoteWorkflow slug={post.slug} />
-        {!errorExample && hasContextualStarters(post.slug) && <p className="mb-6 text-sm"><a href="#get-help" className="font-medium text-[hsl(var(--note-accent))] underline underline-offset-4">Ask me about this</a></p>}
+        {!errorExample && hasContextualStarters(post.slug) && <p className="mb-6 text-sm"><Link prefetch={false} href="#get-help" className="font-medium text-[hsl(var(--note-accent))] underline underline-offset-4">Ask me about this</Link></p>}
         {showContents && (
           <nav aria-label="In this note" className="note-contents mb-7 rounded-[18px] p-4 sm:p-5">
             <p className="text-[14px] font-semibold">In this note</p>
             <ul className="mt-2 space-y-1.5">
-              {headings.map(heading => <li key={heading.id}><a href={"#" + heading.id} className="text-[14px] leading-relaxed text-[hsl(var(--note-accent))] underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring">{heading.title}</a></li>)}
+              {headings.map(heading => <li key={heading.id}><Link prefetch={false} href={"#" + heading.id} className="text-[14px] leading-relaxed text-[hsl(var(--note-accent))] underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring">{heading.title}</Link></li>)}
             </ul>
           </nav>
         )}
