@@ -101,7 +101,7 @@ export const services = [
     slug: "existing-web-application-development-support",
     title: "Web app development and support",
     searchTitle: "Custom Web App Development & Support in the GTA",
-    description: "Custom software and web app development in the GTA and remotely. Build a business application or get help with an existing app, including Lovable, React and Supabase.",
+    description: "Build a custom business app or get help with an existing Lovable, React or Supabase project. Work directly with a developer in Mississauga and the GTA.",
     intro: "Need a new business application or help improving one you already have? I build custom software, connect business tools and support existing web apps, including projects built with AI tools like Lovable. We can start with the problem your business needs to solve.",
     areas: ["Greater Toronto Area"],
     heading: "Start with one workflow",
