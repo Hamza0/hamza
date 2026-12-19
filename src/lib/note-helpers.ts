@@ -8,6 +8,9 @@ export type ErrorExample = {
 export type NoteStarter = { label: string; message: string };
 
 const starters: Record<string, readonly NoteStarter[]> = {
+  "woocommerce-guest-checkout": [{ label: "Check guest checkout", message: "I want customers to be able to buy a one-time item without signing in." }],
+  "shopify-estimated-delivery-dates": [{ label: "Check delivery dates", message: "I’d like help checking the delivery dates in my Shopify checkout." }],
+  "show-product-size-in-photos": [{ label: "Review a product page", message: "I’d like help making the size and fit clearer on a product page." }],
   "freelance-web-developer-or-agency": [{ label: "Compare options", message: "I need help deciding who to hire for my website." }],
   "switch-wordpress-developers": [{ label: "Change developers", message: "I’d like someone to take over support for my WordPress site." }],
   "finish-ai-app-cost": [{ label: "Price the last steps", message: "I’d like a quote for finishing one part of my AI-built app." }],

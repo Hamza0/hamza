@@ -1,0 +1,38 @@
+---
+title: "Why Does WooCommerce Ask Customers to Sign In?"
+publishedAt: "2026-12-19"
+dateLabel: "Dec 19, 2026"
+summary: "Try a one-time purchase on your phone to see whether shoppers can check out as guests. Then check what changes when they add a subscription."
+---
+
+If someone wants to buy one bag of coffee, can they get to payment without making an account? I’d try buying that bag on its own first. A monthly coffee plan in the same cart can change the answer.
+
+![A coffee bag goes straight to the basket while a monthly refill needs an account.](/notes/woocommerce-guest-checkout.svg)
+
+## Try it as a new customer
+
+Open a private tab on your phone. Your usual browser may already know who you are.
+
+1. Add a single bag as a one-time purchase.
+2. Go to checkout. Leave the sign-in link alone.
+3. Try to reach the payment options with your own details. Stop before placing the order.
+
+An email field alone is fine. The store needs somewhere to send the receipt. The question is whether you can carry on without a password.
+
+If you can, try a second test. Hand your phone to someone who has never used the shop and ask them to show you how they’d buy the bag without placing an order. Watch what they tap first. If they stop at “Returning customer?” and ask you how to sign in, the setting may be fine. The wording needs a look.
+
+## When a password really is required
+
+In WordPress, open **WooCommerce → Settings → Accounts & Privacy**. Check whether guest checkout is enabled. If it’s off, find out why before you change it. A store that sells only to approved trade customers may need that rule.
+
+Now try the monthly refill on its own. [WooCommerce Subscriptions requires an account](https://woocommerce.com/document/configuring-woocommerce-settings/accounts-and-privacy/). I’d explain that beside the monthly option, while the customer is still choosing.
+
+For example, “You’ll need an account to manage your monthly deliveries.”
+
+## What I’d fix first
+
+If one-time buyers can continue but keep missing the option, I’d make that choice clear beside the sign-in link. If they’re blocked even with guest checkout enabled, I’d [check the WooCommerce setup](/services/woocommerce-development-mississauga) with that exact product in the cart.
+
+Already past sign-in? Here’s what I’d check if [payment options are missing](/blog/woocommerce-payment-methods-missing).
+
+Further reading: [Baymard Institute on finding guest checkout](https://baymard.com/research-articles/make-guest-checkout-prominent).

@@ -14,6 +14,9 @@ const topics = {
 } satisfies Record<string, NoteTopic>;
 
 const noteTopics: Record<string, keyof typeof topics> = {
+  "woocommerce-guest-checkout": "systems",
+  "shopify-estimated-delivery-dates": "systems",
+  "show-product-size-in-photos": "systems",
   "freelance-web-developer-or-agency": "web",
   "switch-wordpress-developers": "web",
   "finish-ai-app-cost": "systems",
@@ -101,6 +104,9 @@ const noteTopics: Record<string, keyof typeof topics> = {
 };
 
 const noteCallsToAction: Record<string, Pick<NoteTopic, "ctaTitle" | "ctaDescription">> = {
+  "woocommerce-guest-checkout": { ctaTitle: "Want me to check your guest checkout?", ctaDescription: "Send the public product link and tell me where you see the sign-in prompt. Please keep passwords private." },
+  "shopify-estimated-delivery-dates": { ctaTitle: "Do your delivery dates look wrong?", ctaDescription: "Send a product link, the destination city and the estimate you saw. I can check where the extra days come from." },
+  "show-product-size-in-photos": { ctaTitle: "Do shoppers keep asking if something fits?", ctaDescription: "Send me one product page and the question people keep asking. I can help you show the answer where they choose a size." },
   "freelance-web-developer-or-agency": { ctaTitle: "Freelancer or agency?", ctaDescription: "Tell me what you have ready and who you’d like to work with." },
   "switch-wordpress-developers": { ctaTitle: "Looking for someone to take over?", ctaDescription: "What would you like to keep about your current site?" },
   "finish-ai-app-cost": { ctaTitle: "What would you like to put a price on?", ctaDescription: "Describe one job your app should handle from start to finish." },
